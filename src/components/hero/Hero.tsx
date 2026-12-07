@@ -11,6 +11,7 @@ export default function Hero() {
   const [playing, setPlaying] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [ended, setEnded] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [ratio, setRatio] = useState("960 / 720"); // follows the real video, so a new crop needs no code change
   const done = useRef(false);
   const visible = useRef(true);
@@ -106,12 +107,22 @@ export default function Hero() {
     <section id="top" ref={ref} className="hero" aria-label="Introduction">
       <div className="far" aria-hidden="true"><i className="fr a" /><i className="fr b" /><i className="fr c" /></div>
       <div className="stage" style={{ ["--ar" as string]: ratio }}>
-        <video ref={vid} muted playsInline onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { done.current = true; setEnded(true); setPlaying(false); }} onLoadedMetadata={(e) => { const { videoWidth: w, videoHeight: h } = e.currentTarget; if (w && h) setRatio(`${w} / ${h}`); }} preload="auto" poster="/hero/poster.webp" aria-label={`${PROFILE.name} introducing himself: ${PROFILE.introLine}`}>
+        <video ref={vid} muted playsInline onVolumeChange={(e) => setMuted(e.currentTarget.muted)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { done.current = true; setEnded(true); setPlaying(false); }} onLoadedMetadata={(e) => { const { videoWidth: w, videoHeight: h } = e.currentTarget; if (w && h) setRatio(`${w} / ${h}`); }} preload="auto" poster="/hero/poster.webp" aria-label={`${PROFILE.name} introducing himself: ${PROFILE.introLine}`}>
           <source src="/hero/hero.webm" type="video/webm" />
           <source src="/hero/hero.mp4" type="video/mp4" />
         </video>
         <div className="key" aria-hidden="true" />
         <div className="sweep" aria-hidden="true" />
+        {muted && (
+          <button
+            className="snd-hint"
+            onClick={() => { const v = vid.current; if (!v) return; wantSound.current = true; v.muted = false; if (v.paused && !done.current) v.play().catch(() => {}); }}
+            aria-label="Turn intro sound on"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6H2z" fill="currentColor" /><path d="M11.5 5.5a3.5 3.5 0 010 5M13 3.5a6 6 0 010 9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+            Tap for sound
+          </button>
+        )}
         <button
           data-sound
           className={`snd${blocked ? " ping" : ""}`}
@@ -154,7 +165,9 @@ export default function Hero() {
         @keyframes sweep{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
         .snd{position:absolute;right:16px;bottom:10%;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .5s var(--ease),background .3s;z-index:3}
         .snd:hover{transform:scale(1.08);background:var(--accent)}
-        .snd:focus-visible{outline-offset:4px}
+        .snd:focus-visible,.snd-hint:focus-visible{outline-offset:4px}
+        .snd-hint{position:absolute;left:50%;bottom:4%;translate:-50% 0;z-index:3;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(10,11,13,.5);transition:background .3s,transform .4s var(--ease)}
+        .snd-hint:hover{background:var(--accent)}
         .snd.ping::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--accent);animation:ping 1.8s var(--ease) infinite}
         @keyframes ping{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.7);opacity:0}}
         .copy{position:relative;z-index:2;margin-top:8px;padding-inline:var(--gutter);display:grid;gap:14px;text-align:center;justify-items:center}
