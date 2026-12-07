@@ -1,0 +1,14 @@
+.next
+node_modules
+.venv
+*.tsbuildinfo
+
+.next-build
+out
+
+.next-export
+backup
+qa/*.png
+qa/*.json
+tsconfig.tsbuildinfo
+*.whl

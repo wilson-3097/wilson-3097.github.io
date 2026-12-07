@@ -1,0 +1,161 @@
+PASS [360] video ended, not looping
+PASS [360] replay button visible
+PASS [360] replay restarts video
+PASS [360] no horizontal overflow
+PASS [360] nav about lands (top=0)
+PASS [360] menu closed after about
+PASS [360] about heading not under nav (top=140)
+PASS [360] nav skills lands (top=0)
+PASS [360] menu closed after skills
+PASS [360] skills heading not under nav (top=140)
+PASS [360] nav work lands (top=0)
+PASS [360] menu closed after work
+PASS [360] work heading not under nav (top=141)
+PASS [360] nav experience lands (top=0)
+PASS [360] menu closed after experience
+PASS [360] experience heading not under nav (top=140)
+PASS [360] nav achievements lands (top=0)
+PASS [360] menu closed after achievements
+PASS [360] achievements heading not under nav (top=140)
+PASS [360] nav contact lands (top=0)
+PASS [360] menu closed after contact
+PASS [360] contact heading not under nav (top=140)
+PASS [360] logo scrolls to top
+PASS [360] tile click updates inspector
+PASS [360] tile keyboard select
+PASS [360] skills text >= 14px
+PASS [360] journey nodes light up on scroll
+PASS [360] next button slides
+PASS [360] prev button slides
+PASS [360] ArrowRight scrolls
+PASS [360] tel + mailto present
+PASS [360] resume download Wilson-Patro-Resume.pdf
+PASS [360] no broken images 
+PASS [360] no console/network errors 
+PASS [390] video ended, not looping
+PASS [390] replay button visible
+PASS [390] replay restarts video
+PASS [390] no horizontal overflow
+PASS [390] nav about lands (top=0)
+PASS [390] menu closed after about
+PASS [390] about heading not under nav (top=155)
+PASS [390] nav skills lands (top=0)
+PASS [390] menu closed after skills
+PASS [390] skills heading not under nav (top=154)
+PASS [390] nav work lands (top=0)
+PASS [390] menu closed after work
+PASS [390] work heading not under nav (top=155)
+PASS [390] nav experience lands (top=0)
+PASS [390] menu closed after experience
+PASS [390] experience heading not under nav (top=154)
+PASS [390] nav achievements lands (top=0)
+PASS [390] menu closed after achievements
+PASS [390] achievements heading not under nav (top=154)
+PASS [390] nav contact lands (top=32)
+PASS [390] menu closed after contact
+PASS [390] contact heading not under nav (top=187)
+PASS [390] logo scrolls to top
+PASS [390] tile click updates inspector
+PASS [390] tile keyboard select
+PASS [390] skills text >= 14px
+PASS [390] journey nodes light up on scroll
+PASS [390] next button slides
+PASS [390] prev button slides
+PASS [390] ArrowRight scrolls
+PASS [390] tel + mailto present
+PASS [390] resume download Wilson-Patro-Resume.pdf
+PASS [390] no broken images 
+PASS [390] no console/network errors 
+PASS [768] video ended, not looping
+PASS [768] replay button visible
+PASS [768] replay restarts video
+PASS [768] no horizontal overflow
+PASS [768] nav about lands (top=0)
+PASS [768] menu closed after about
+PASS [768] about heading not under nav (top=180)
+PASS [768] nav skills lands (top=0)
+PASS [768] menu closed after skills
+PASS [768] skills heading not under nav (top=180)
+PASS [768] nav work lands (top=0)
+PASS [768] menu closed after work
+PASS [768] work heading not under nav (top=180)
+PASS [768] nav experience lands (top=0)
+PASS [768] menu closed after experience
+PASS [768] experience heading not under nav (top=180)
+PASS [768] nav achievements lands (top=0)
+PASS [768] menu closed after achievements
+PASS [768] achievements heading not under nav (top=180)
+PASS [768] nav contact lands (top=164)
+PASS [768] menu closed after contact
+PASS [768] contact heading not under nav (top=344)
+PASS [768] logo scrolls to top
+PASS [768] tile click updates inspector
+PASS [768] tile keyboard select
+PASS [768] skills text >= 14px
+PASS [768] journey nodes light up on scroll
+PASS [768] next button slides
+PASS [768] prev button slides
+PASS [768] ArrowRight scrolls
+PASS [768] tel + mailto present
+PASS [768] resume download Wilson-Patro-Resume.pdf
+PASS [768] no broken images 
+PASS [768] no console/network errors 
+PASS [1280] video ended, not looping
+PASS [1280] replay button visible
+PASS [1280] replay restarts video
+PASS [1280] no horizontal overflow
+PASS [1280] nav about lands (top=0)
+PASS [1280] about heading not under nav (top=149)
+PASS [1280] nav skills lands (top=0)
+PASS [1280] skills heading not under nav (top=148)
+PASS [1280] nav work lands (top=0)
+PASS [1280] work heading not under nav (top=149)
+PASS [1280] nav experience lands (top=0)
+PASS [1280] experience heading not under nav (top=148)
+PASS [1280] nav achievements lands (top=0)
+PASS [1280] achievements heading not under nav (top=148)
+PASS [1280] nav contact lands (top=0)
+PASS [1280] contact heading not under nav (top=149)
+PASS [1280] logo scrolls to top
+PASS [1280] tile click updates inspector
+PASS [1280] tile keyboard select
+PASS [1280] skills text >= 14px
+PASS [1280] hover selects tile + inspector
+PASS [1280] journey nodes light up on scroll
+PASS [1280] next button slides
+PASS [1280] prev button slides
+PASS [1280] ArrowRight scrolls
+PASS [1280] vertical wheel over carousel still scrolls page (no trap)
+PASS [1280] horizontal wheel/trackpad moves carousel
+PASS [1280] tel + mailto present
+PASS [1280] resume download Wilson-Patro-Resume.pdf
+PASS [1280] no broken images 
+PASS [1280] no console/network errors 
+PASS [1920] video ended, not looping
+PASS [1920] replay button visible
+PASS [1920] replay restarts video
+PASS [1920] no horizontal overflow
+PASS [1920] nav about lands (top=0)
+PASS [1920] about heading not under nav (top=188)
+PASS [1920] nav skills lands (top=0)
+PASS [1920] skills heading not under nav (top=188)
+PASS [1920] nav work lands (top=0)
+PASS [1920] work heading not under nav (top=188)
+PASS [1920] nav experience lands (top=0)
+PASS [1920] experience heading not under nav (top=188)
+PASS [1920] nav achievements lands (top=0)
+PASS [1920] achievements heading not under nav (top=188)
+PASS [1920] nav contact lands (top=6)
+PASS [1920] contact heading not under nav (top=194)
+PASS [1920] logo scrolls to top
+PASS [1920] tile click updates inspector
+PASS [1920] tile keyboard select
+PASS [1920] skills text >= 14px
+PASS [1920] hover selects tile + inspector
+PASS [1920] journey nodes light up on scroll
+PASS [1920] carousel: all cards fit, buttons disabled
+PASS [1920] tel + mailto present
+PASS [1920] resume download Wilson-Patro-Resume.pdf
+PASS [1920] no broken images 
+PASS [1920] no console/network errors 
+ALL PASS
