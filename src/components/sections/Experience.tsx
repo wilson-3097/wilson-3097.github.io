@@ -27,7 +27,10 @@ export default function Experience() {
           {TIMELINE.map((s) => (
             <li key={s.when + s.title}>
               <span className="dot" aria-hidden="true" />
-              <p className="when mono">{s.when}</p>
+              <div className="when">
+                <span className="yr" aria-hidden="true">{s.when.match(/\d{4}/)?.[0]}</span>
+                <span className="mono">{s.when}</span>
+              </div>
               <div className="what">
                 <h3>{s.title}</h3>
                 <p className="place">{s.place}</p>
@@ -58,7 +61,9 @@ export default function Experience() {
         .path>li.lit h3,.path>li.lit-always h3{color:var(--ink)}
         .dot{position:absolute;left:-34px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--faint);transition:all .5s var(--ease)}
         .path>li.lit .dot{background:var(--ink);box-shadow:0 0 0 5px rgba(10,11,13,.12),0 0 16px 3px rgba(10,11,13,.25)}
-        .when{font-size:13px;color:var(--mute);padding-top:4px}
+        .when{display:grid;gap:4px;font-size:13px;color:var(--mute);padding-top:4px}
+        .yr{font-weight:800;font-size:clamp(56px,9vw,120px);letter-spacing:-.05em;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(10,11,13,.3);transition:-webkit-text-stroke-color .6s var(--ease),color .6s var(--ease)}
+        .path>li.lit .yr{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
         .what h3{font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
         .place{color:var(--ink-2);font-weight:500;margin-top:4px}
         .det{color:var(--ink-2);margin-top:10px;max-width:62ch;display:grid;gap:6px}

@@ -106,6 +106,7 @@ export default function Achievements() {
         ))}
       </div>
       <style>{`
+        .ach{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
         .ahead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
         .nb{display:flex;gap:10px}
         .arr{width:48px;height:48px;border-radius:50%;font-size:20px;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .3s,color .3s,transform .4s var(--ease),opacity .3s}
@@ -113,7 +114,7 @@ export default function Achievements() {
         .arr:disabled{opacity:.3;cursor:default}
         .track{display:flex;gap:20px;padding:40px var(--gutter) 48px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:thin;margin-top:8px}
         .track:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:12px}
-        .ac{position:relative;flex:none;scroll-snap-align:start;width:min(540px,calc(100vw - 2 * var(--gutter)));min-height:290px;border-radius:28px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow:hidden}
+        .ac{position:relative;flex:none;scroll-snap-align:start;width:min(540px,calc(100vw - 2 * var(--gutter)));min-height:clamp(320px,46vh,430px);border-radius:28px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow:hidden}
         .aglow{position:absolute;width:200px;height:200px;border-radius:50%;filter:blur(55px);opacity:.14;left:-30px;top:-50px}
         .top{position:relative;display:flex;justify-content:space-between;align-items:flex-start}
         .lt{width:72px;height:72px;border-radius:20px;background:var(--paper);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
@@ -123,7 +124,7 @@ export default function Achievements() {
         .txt h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
         .txt p{font-size:14px;color:var(--ink-2);margin-top:4px}
         .txt .dl{font-size:14px;color:var(--mute)}
-        .big{font-size:clamp(72px,9vw,128px);font-weight:700;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
+        .big{font-size:clamp(84px,11vw,168px);font-weight:700;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
         .big small{font-size:.32em;letter-spacing:-.02em;margin-left:2px;color:var(--mute)}
       `}</style>
     </section>
