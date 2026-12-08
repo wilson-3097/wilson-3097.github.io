@@ -35,12 +35,13 @@ export function ScrollProvider() {
     gsap.ticker.lagSmoothing(0);
 
     // hero figure eases back and dims as you scroll away (scrubbed, so it follows the smoothed scroll)
-    const vid = document.querySelector<HTMLElement>(".hero .stage video");
+    const vid = document.querySelector<HTMLElement>(".hero .stage");
     const hero = gsap.context(() => {
       const sc = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
       gsap.to(".hero .far", { yPercent: -14, ease: "none", scrollTrigger: sc });
       gsap.to(".hero .copy", { yPercent: -22, ease: "none", scrollTrigger: sc });
-      gsap.to(".hero .spec", { y: -80, ease: "none", scrollTrigger: sc });
+      gsap.to(".hero .role", { yPercent: 18, ease: "none", scrollTrigger: sc });
+      gsap.utils.toArray<HTMLElement>(".hero .hc").forEach((c) => gsap.to(c, { y: -260 * Number(c.dataset.d || 0.5), ease: "none", scrollTrigger: sc }));
       if (vid) gsap.to(vid, { yPercent: -6, scale: 0.94, opacity: 0.55, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     });
 

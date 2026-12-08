@@ -153,7 +153,7 @@ function Lanyard() {
         .back ul{margin:20px 22px 0;display:grid;gap:10px;font-size:14px;line-height:1.35}
         .back li{padding-left:14px;position:relative}
         .back li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--ink)}
-        .sig{margin:auto 22px 0;font-weight:800;font-size:26px;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+        .sig{margin:auto 22px 0;font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1;color:var(--ink)}
         .found{margin:10px 22px 20px;font:400 10.5px/1.4 var(--f-mono),monospace;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
         @media (max-width:380px){.id-hit,.face{width:280px}}
       `}</style>
@@ -240,7 +240,7 @@ export default function About() {
         .about{overflow:clip}
         .about .grid{display:grid;gap:48px;margin-top:56px;grid-template-columns:minmax(0,1fr)}
         .about .left{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-        .hi{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+        .hi{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
         .about .left p{color:var(--ink-2)}
         .about .split{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--ink)}
         .about .extra{color:var(--mute)!important}
@@ -257,7 +257,7 @@ export default function About() {
         blockquote{margin:6px 0 0;font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
         .mx{display:grid;gap:12px;margin-top:64px;grid-template-columns:repeat(2,minmax(0,1fr))}
         .mx li{padding:22px 4px 0;border-top:1.5px solid var(--ink)}
-        .mx-v{display:block;font-weight:800;font-size:clamp(48px,6vw,92px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+        .mx-v{display:block;font-weight:800;font-size:clamp(48px,6vw,92px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
         .mx-l{display:block;margin-top:10px;max-width:22ch;font-size:14px;color:var(--ink-2)}
         @media (min-width:1000px){.about .grid{grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:48px;align-items:stretch}.mx{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
       `}</style>

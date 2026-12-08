@@ -146,7 +146,7 @@ export default function Contact() {
         <p className="wrap ft-c">© {new Date().getFullYear()} {PROFILE.name}. Built with Next.js, GSAP and Lenis.</p>
         <style>{`
           .sitefoot{position:relative;overflow:hidden;border-top:1px solid var(--line);padding-top:40px;font-size:14px}
-          .ft-thought{max-width:22ch;font-weight:800;font-size:clamp(26px,3.6vw,52px);letter-spacing:-.04em;line-height:1.02;margin-bottom:36px}
+          .ft-thought{max-width:22ch;font-weight:800;font-size:clamp(26px,3.6vw,52px);letter-spacing:-.02em;line-height:1.02;margin-bottom:36px}
           .ft{display:grid;gap:20px;align-items:start}
           .ft-name{font-weight:700;font-size:18px;letter-spacing:-.02em}
           .ft-name span{display:block;font-weight:500;font-size:14px;color:var(--mute);letter-spacing:0}
@@ -155,7 +155,7 @@ export default function Contact() {
           .sitefoot a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
           .sitefoot a:hover{color:var(--ink)}
           .sitefoot a:hover::after{transform:scaleX(1)}
-          .fw{margin-top:24px;text-align:center;font-weight:800;font-size:min(12.6vw,210px);letter-spacing:-.04em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(10,11,13,.22);user-select:none;pointer-events:none}
+          .fw{margin-top:24px;text-align:center;font-weight:800;font-size:min(12.6vw,210px);letter-spacing:-.02em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(10,11,13,.22);user-select:none;pointer-events:none}
           .ft-c{position:relative;z-index:1;padding-block:14px 22px;color:var(--mute);font-size:14px}
           @media (min-width:800px){.ft{grid-template-columns:1.2fr 1.4fr auto;align-items:center}.ft-top{justify-self:end}}
         `}</style>

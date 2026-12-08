@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Turn the close-up intro video into the hero clip (plays once) + poster + portrait + OG image.
+"""Turn the green-screen avatar clip into the hero assets: a cut-out video (colour | matte), poster, portrait, OG image.
 
-Usage:  .venv/bin/python scripts/build-hero-assets.py [source.mp4] [--crop W:H:X:Y]
+Usage:  .venv/bin/python scripts/build-hero-assets.py [source.mp4] [--crop W:H:X:Y] [--cv-python PATH]
 
-Needs numpy + pillow; ffmpeg is taken from imageio-ffmpeg (static binary) or PATH.
-Steps: native-pixel 4:3 crop around head+shoulders (also drops the bottom-right watermark)
--> flat-field the studio backdrop (static polynomial fit of the grey vignette, divided out so
-the backdrop becomes ~paper and multiplies cleanly onto the page) -> mild unsharp
--> hero.mp4 / hero.webm with the original audio. No loop cross-fade.
+Needs numpy + pillow in the venv; ffmpeg comes from imageio-ffmpeg or PATH. The badge is painted out by
+scripts/clean-badge.py in a second interpreter that has opencv (default: scripts/.venv-cv, see README).
+Steps: frames -> badge inpaint -> crop head+shoulders (drops the bottom-right "Veo" mark) and scale to
+960x720 -> chroma key (green minus max(red, blue)) with background un-mixing and despill ->
+hero.mp4 = 1920x720 H.264, left half the premultiplied colour, right half the matte (grey), original audio.
+The page joins both halves in a WebGL shader: real transparency in Chrome, Safari and Firefox.
+No colour grading: skin stays as shot.
 """
 import argparse, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage as ndi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_SRC = os.path.join(os.path.dirname(ROOT), "video-v3-closeup.mp4")
-PAPER = (244, 242, 238)
-CROP = "960:720:160:0"  # 4:3, 1:1 native pixels of the 1280x720 source
+DEFAULT_SRC = os.path.join(os.path.dirname(ROOT), "video-v5-green.mp4")
+CROP = "800:600:255:0"  # 4:3 around head+shoulders of the 1280x720 source, scaled to 960x720
+OUT_W, OUT_H = 960, 720
+CV_PY = os.path.join(ROOT, "scripts/.venv-cv/bin/python")  # python3 -m venv scripts/.venv-cv && scripts/.venv-cv/bin/pip install opencv-python-headless numpy
 
 try:
     import imageio_ffmpeg
@@ -31,131 +35,113 @@ def run(*args, **kw):
     subprocess.run([FFMPEG, "-v", "error", "-y", *map(str, args)], check=True, **kw)
 
 
-def read_frames(src, vf):
-    probe = subprocess.run([FFMPEG, "-i", src], capture_output=True, text=True).stderr
-    fps = float(re.search(r"([\d.]+) fps", probe).group(1))
-    w, h = map(int, vf.split(",")[0].split("=")[1].split(":")[:2])
-    raw = subprocess.run([FFMPEG, "-v", "error", "-i", src, "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+def read_frames(src, crop, tmp, cv_python):
+    """Frames -> badge-free PNGs -> cropped + scaled RGB array."""
+    fps = float(re.search(r"([\d.]+) fps", subprocess.run([FFMPEG, "-i", src], capture_output=True, text=True).stderr).group(1))
+    fr, cl = os.path.join(tmp, "fr"), os.path.join(tmp, "cl")
+    os.makedirs(fr)
+    run("-i", src, os.path.join(fr, "%03d.png"))
+    subprocess.run([cv_python, os.path.join(ROOT, "scripts/clean-badge.py"), fr, cl], check=True)
+    raw = subprocess.run([FFMPEG, "-v", "error", "-framerate", str(fps), "-i", os.path.join(cl, "%03d.png"),
+                          "-vf", f"crop={crop},scale={OUT_W}:{OUT_H}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3), fps
+    return np.frombuffer(raw, np.uint8).reshape(-1, OUT_H, OUT_W, 3), fps
 
 
-def backdrop(frames):
-    """Smooth luma field from the median frame: polynomial fit to the pixels outside the person."""
-    H, W = frames.shape[1:3]
-    med = np.median(frames[::4], axis=0).mean(2)
-    yy, xx = np.mgrid[0:H, 0:W]
-    X, Y = (xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)
-    A = np.stack([np.ones_like(X), X, Y, X * X, Y * Y, X * Y, (X * X + Y * Y) ** 2], -1)
-    m = (xx < W * 0.09) | (xx > W * 0.91) | (yy < 14)
-    co, *_ = np.linalg.lstsq(A[m], med[m], rcond=None)
-    return A @ co
-
-
-def key_backdrop(frames):
-    """Replace only the backdrop with PAPER; person pixels stay exactly as shot.
-    Per frame, pixels whose luma is close to a polynomial fit of the backdrop and that are neutral
-    become paper (natural shadows farther from the fit survive). The light jacket (luma ~ backdrop)
-    is protected by a static torso hull: rows span-filled between the first
-    and last pixel clearly different from a polynomial fit of the backdrop, inside a shoulder-shaped
-    x window (the backdrop vignette would otherwise count as person)."""
-    from scipy import ndimage as ndi
+def key(frames):
+    """Chroma key. d = green - max(red, blue) is ~0 on the grey jacket, skin and hair and large on the screen.
+    Edge pixels are un-mixed from the screen colour (F = (C - (1-a)B) / a), then any green left is clipped."""
     n, H, W, _ = frames.shape
-    med = np.median(frames[::4], axis=0)
-    ratio = np.abs(med.mean(2) / backdrop(frames) - 1)
-    ys = np.arange(H)
-    t = np.clip((ys - H * 0.69) / (H * 0.31), 0, 1)[:, None]
-    xs = np.arange(W)[None, :]
-    inwin = (xs > W * (0.19 - 0.07 * t)) & (xs < W * (0.82 + 0.07 * t))
-    thr = np.where(ys < H * 0.7, 0.12, 0.04)[:, None]
-    hull = ndi.binary_closing(((ratio > thr) | ((med.max(2) - med.min(2)) > 14)) & inwin, np.ones((15, 15)))
-    for y in range(int(H * 0.55), H):
-        x = np.flatnonzero(hull[y])
-        if len(x):
-            hull[y, x[0]:x[-1] + 1] = True
-    hull_soft = ndi.gaussian_filter(hull.astype(float), 2.0)
-    # outer margins are always backdrop: force them to paper so the clip edge disappears into the page
-    ramp = lambda v, lo, hi: np.clip((v - lo) / (hi - lo), 0, 1)
-    xx = np.arange(W)[None, :]
-    edge = 1 - np.minimum(ramp(xx, W * 0.03, W * 0.10), ramp(W - 1 - xx, W * 0.03, W * 0.10))
-    edge = np.maximum(edge, 1 - ramp(ys, 8, 20)[:, None])
-    bgfit = backdrop(frames)
-    paper = np.array(PAPER, float)
-    out = np.empty_like(frames)
-    sm = lambda x, lo, hi: (lambda u: u * u * (3 - 2 * u))(np.clip((x - lo) / (hi - lo), 0, 1))
+    alpha = np.empty((n, H, W), np.float32)
+    prem = np.empty(frames.shape, np.uint8)
     for i in range(n):
-        f = frames[i].astype(float)
-        person = np.maximum(sm(np.abs(f.mean(2) / bgfit - 1), 0.06, 0.14), sm(f.max(2) - f.min(2), 10, 24))
-        m = np.maximum((1 - person) * (1 - hull_soft), edge * (1 - hull_soft))
-        m = ndi.gaussian_filter(m, 0.8)[..., None]
-        out[i] = (f * (1 - m) + paper * m).round().astype(np.uint8)
-    return out
-
-
-def feather(h, w):
-    """Alpha for stills: fades left/right/top edge to paper (the page does the same with a CSS mask)."""
-    x = np.minimum(np.arange(w), np.arange(w)[::-1]) / (w * 0.08)
-    y = np.minimum(np.arange(h) / (h * 0.02), 1)
-    return np.clip(np.minimum(x[None, :], y[:, None]), 0, 1)[..., None]
+        f = frames[i].astype(np.float32)
+        d = ndi.gaussian_filter(f[..., 1] - np.maximum(f[..., 0], f[..., 2]), 1.3)  # smooth the key so sleeve edges have no stair-steps
+        hi = max(np.percentile(d[:, :60], 5), 20) * 0.8  # screen strength, measured on the left margin
+        t = np.clip((d - 3) / (hi - 3), 0, 1)
+        a = np.clip((1 - t * t * (3 - 2 * t) - 0.12) / 0.88, 0, 1)  # pull the edge in ~1px: no green rim
+        a = ndi.gaussian_filter(a, 1.2)
+        bgm = a < 0.02
+        B = np.median(f[bgm], axis=0) if bgm.sum() > 1000 else np.array([70, 160, 90], np.float32)
+        F = (f - (1 - a)[..., None] * B) / np.maximum(a, 0.08)[..., None]
+        F = np.clip(F, 0, 255)
+        F[..., 1] = np.minimum(F[..., 1], np.maximum(F[..., 0], F[..., 2]) - np.where(a < 0.99, 4, -2))  # despill harder on edges
+        F = np.clip(F, 0, 255)
+        alpha[i] = a
+        prem[i] = (F * a[..., None]).round().astype(np.uint8)
+    return alpha, prem
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="?", default=DEFAULT_SRC)
-    ap.add_argument("--crop", default=CROP, help="W:H:X:Y")
-    ap.add_argument("--poster", type=float, default=0.8, help="poster time in seconds")
+    ap.add_argument("--crop", default=CROP, help="W:H:X:Y, 4:3")
+    ap.add_argument("--cv-python", default=CV_PY)
+    ap.add_argument("--poster", type=float, default=0.2, help="poster time in seconds")
     ap.add_argument("--portrait", type=float, default=6.0, help="portrait-bust time in seconds")
     a = ap.parse_args()
     out = os.path.join(ROOT, "public")
     os.makedirs(os.path.join(out, "hero"), exist_ok=True)
     tmp = tempfile.mkdtemp()
 
-    frames, fps = read_frames(a.src, f"crop={a.crop}")
+    frames, fps = read_frames(a.src, a.crop, tmp, a.cv_python)
     n, H, W, _ = frames.shape
     print(f"crop={a.crop} frames={n} fps={fps}")
-    proc = key_backdrop(frames)
+    al, prem = key(frames)
 
-    # ---- encode: processed frames piped in, original audio copied through (no loop blend)
+    # ---- hero.mp4: [premultiplied colour | matte], original audio, no loop blend
+    stacked = np.empty((n, H, W * 2, 3), np.uint8)
+    stacked[:, :, :W] = prem
+    stacked[:, :, W:] = (al * 255).round().astype(np.uint8)[..., None]
     rawv = os.path.join(tmp, "v.rgb")
-    proc.tofile(rawv)
-    vin = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", fps, "-i", rawv, "-i", a.src]
-    vf = "unsharp=5:5:0.4:5:5:0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
-    maps = ["-map", "0:v", "-map", "1:a", "-vf", vf, "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-shortest"]
-    run(*vin, *maps, "-c:v", "libx264", "-crf", 16, "-preset", "slow", "-c:a", "aac", "-b:a", "96k",
+    stacked.tofile(rawv)
+    run("-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W * 2}x{H}", "-r", fps, "-i", rawv, "-i", a.src,
+        "-map", "0:v", "-map", "1:a", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-c:v", "libx264", "-crf", 17, "-preset", "slow", "-c:a", "aac", "-b:a", "96k", "-shortest",
         "-movflags", "+faststart", os.path.join(out, "hero/hero.mp4"))
-    run(*vin, *maps, "-c:v", "libvpx-vp9", "-crf", 22, "-b:v", 0, "-c:a", "libopus", "-b:a", "80k",
-        os.path.join(out, "hero/hero.webm"))
 
-    # ---- stills
-    Image.fromarray(proc[int(a.poster * fps)]).save(
-        os.path.join(out, "hero/poster.webp"), quality=90)
+    def cutout(t):
+        i = min(int(t * fps), n - 1)
+        c = np.clip(prem[i] / np.maximum(al[i], 0.02)[..., None], 0, 255).astype(np.uint8)
+        return Image.fromarray(np.dstack([c, (al[i] * 255).round().astype(np.uint8)]), "RGBA")
 
-    pw, ph = 496, 620  # 4:5 head-to-shirt crop, ~1:1 native pixels
-    px, py = (W - pw) // 2, 0
-    p = Image.fromarray(proc[int(a.portrait * fps)][py:py + ph, px:px + pw]).resize((480, 600), Image.LANCZOS)
-    p.save(os.path.join(out, "portrait-bust.webp"), quality=88)
+    cutout(a.poster).save(os.path.join(out, "hero/poster.webp"), quality=92)
 
-    person = Image.fromarray(proc[int(a.portrait * fps)]).resize((840, 630), Image.LANCZOS)
-    al = feather(630, 840)
-    pa = np.asarray(person, float) * al + np.array(PAPER) * (1 - al)
-    og = Image.new("RGB", (1200, 630), PAPER)
-    og.paste(Image.fromarray(pa.astype("uint8")), (1200 - 840 + 20, 0))
+    # portrait for the ID card: the card has its own background, so keep the alpha
+    pw, ph = 496, 620
+    px = (W - pw) // 2
+    cutout(a.portrait).crop((px, 0, px + pw, ph)).resize((480, 600), Image.LANCZOS).save(
+        os.path.join(out, "portrait-bust.webp"), quality=90)
+
+    # OG image: cut-out on a cool gradient
+    og = Image.new("RGB", (1200, 630))
+    yy, xx = np.mgrid[0:630, 0:1200]
+    t = np.clip(np.hypot((xx - 900) / 700, (yy - 220) / 520), 0, 1)[..., None]
+    og = Image.fromarray((np.array((205, 218, 245)) * (1 - t) + np.array((232, 235, 241)) * t).astype(np.uint8))
+    p = cutout(a.portrait)
+    p = p.resize((int(960 * 630 / 720 * 1.1), int(630 * 1.1)), Image.LANCZOS)
+    og.paste(p, (1200 - p.width + 60, 630 - p.height + 10), p)
     d = ImageDraw.Draw(og)
     def font(size):
         for f in ("/System/Library/Fonts/Helvetica.ttc", "/Library/Fonts/Arial.ttf"):
             if os.path.exists(f):
                 return ImageFont.truetype(f, size)
         return ImageFont.load_default()
-    d.text((80, 230), "Wilson Patro", font=font(84), fill=(13, 13, 13))
-    d.text((84, 340), "Lead Software Engineer", font=font(36), fill=(119, 117, 111))
-    d.text((84, 392), "Backend and AI products, Bengaluru", font=font(26), fill=(119, 117, 111))
+    d.text((80, 230), "Wilson Patro", font=font(84), fill=(10, 11, 13))
+    d.text((84, 340), "Lead Software Engineer", font=font(36), fill=(90, 98, 112))
+    d.text((84, 392), "Backend and AI products, Bengaluru", font=font(26), fill=(90, 98, 112))
     og.save(os.path.join(out, "og.jpg"), quality=88)
 
-    fy, fx = slice(int(H * .15), int(H * .42)), slice(int(W * .40), int(W * .60))  # face
-    face = lambda x: x[:, fy, fx].reshape(-1, 3).mean(0)
-    print("face mean RGB src", face(frames).round(1), "out", face(proc).round(1))
-    e = np.concatenate([proc[:, 0].reshape(-1, 3), proc[:, :, 0].reshape(-1, 3), proc[:, :, -1].reshape(-1, 3)])
-    print("edge mean (target paper):", e.mean(0).round(1), "min", e.min(0))
+    # natural-skin check: face mean in the source vs the decoded hero.mp4 (colour half, un-premultiplied)
+    fy, fx = slice(100, 290), slice(420, 560)
+    dec = subprocess.run([FFMPEG, "-v", "error", "-ss", "3", "-i", os.path.join(out, "hero/hero.mp4"), "-frames:v", "1", "-vf", "scale=in_color_matrix=bt709:in_range=tv",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    dec = np.frombuffer(dec, np.uint8).reshape(H, W * 2, 3)
+    i = int(3 * fps)
+    solid = (dec[:, W:, 0][fy, fx] > 250)  # fully opaque pixels only: edge pixels are premultiplied
+    print("face mean RGB src", frames[i][fy, fx][solid].mean(0).round(1),
+          "decoded mp4", dec[:, :W][fy, fx][solid].mean(0).round(1))
     shutil.rmtree(tmp)
 
 

@@ -94,8 +94,8 @@ export default function Skills() {
         @keyframes inspin{from{opacity:0;transform:translateY(10px)}}
         @media (prefers-reduced-motion:reduce){.tile{transform:none!important}}
         .th{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
-        .num{font-weight:800;font-size:clamp(52px,7vw,84px);letter-spacing:-.06em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(13,13,13,.22)}
-        .tl{font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;line-height:1}
+        .num{font-weight:800;font-size:clamp(52px,7vw,84px);letter-spacing:-.03em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(13,13,13,.22)}
+        .tl{font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1}
         .th em{font-style:normal;font-size:clamp(16px,1.6vw,20px);color:var(--mute);letter-spacing:-.01em;font-weight:500}
         .tg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
         .tile{position:relative;width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 14px;padding:16px 18px;border-radius:22px;background:transparent;box-shadow:inset 0 0 0 1px rgba(13,13,13,.16);transition:box-shadow .3s var(--ease),background .3s,color .3s}

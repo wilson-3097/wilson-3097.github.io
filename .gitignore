@@ -12,3 +12,4 @@ qa/*.png
 qa/*.json
 tsconfig.tsbuildinfo
 *.whl
+scripts/.venv-cv

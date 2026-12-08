@@ -131,7 +131,7 @@ export default function Navigation() {
         .overlay{position:fixed;inset:0;z-index:65;background:var(--paper);clip-path:circle(0% at calc(100% - 50px) 36px);transition:clip-path .8s var(--ease);display:flex;align-items:center;padding:0 var(--gutter)}
         .overlay.is-open{clip-path:circle(150% at calc(100% - 50px) 36px)}
         .overlay ol{display:grid;gap:4px}
-        .overlay a{display:flex;align-items:baseline;gap:16px;font-size:clamp(40px,12vw,72px);font-weight:700;letter-spacing:-.045em;line-height:1.1;opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+        .overlay a{display:flex;align-items:baseline;gap:16px;font-size:clamp(40px,12vw,72px);font-weight:700;letter-spacing:-.025em;line-height:1.1;opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
         .overlay a .mono{font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0}
         .overlay.is-open a{opacity:1;transform:none;transition-delay:calc(.25s + var(--i)*70ms)}
         @media (min-width:900px){.pill{display:block}.menu-btn,.overlay{display:none}}

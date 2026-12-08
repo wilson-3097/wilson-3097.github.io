@@ -14,10 +14,11 @@ All text lives in `src/lib/data.ts` and comes from the résumé (`public/Wilson-
 
 ## Hero video
 ```bash
-python3 -m venv .venv && .venv/bin/pip install numpy pillow imageio-ffmpeg
+python3 -m venv .venv && .venv/bin/pip install numpy pillow scipy imageio-ffmpeg
+python3 -m venv scripts/.venv-cv && scripts/.venv-cv/bin/pip install opencv-python-headless numpy   # badge inpaint (clean-badge.py); both venvs are git-ignored
 .venv/bin/python scripts/build-hero-assets.py path/to/video.mp4
 ```
-Writes `public/hero/hero.{mp4,webm}`, `poster.webp`, `public/portrait-bust.webp` and `public/og.jpg`. The page background is `#edeff3`; a new video needs a matching backdrop (see the colour grade note in the build script).
+Source: a green-screen clip. Writes `public/hero/hero.mp4` (colour and matte side by side, joined in WebGL by `Hero.tsx`), `poster.webp`, `public/portrait-bust.webp` and `public/og.jpg`. The badge is painted out per frame; no colour grade is applied.
 
 ## Deploy (GitHub Pages)
 The site exports to static files with `EXPORT=1`.

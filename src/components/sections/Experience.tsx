@@ -48,43 +48,38 @@ export default function Experience() {
         </ol>
       </div>
       <style>{`
-        .path{position:relative;margin-top:64px;padding-left:34px}
-        .path{perspective:1100px}
+        .path{--t:clamp(24px,2.6vw,32px);--dc:200px;position:relative;margin-top:64px;padding-left:34px;perspective:1100px}
         .spine{position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
         .spine span{display:block;height:100%;background:linear-gradient(var(--ink),#6b7280);transform-origin:top;transform:scaleY(0);box-shadow:0 0 12px 1px rgba(10,11,13,.25)}
-        .path>li{position:relative;display:grid;gap:8px;padding-bottom:52px;opacity:1;transform:translate3d(0,40px,-120px) rotateX(14deg);transform-origin:50% 0;transition:opacity .8s var(--ease),transform 1s var(--ease)}
-        .path>li.lit,.path>li.lit-always{opacity:1;transform:none}
+        .path>li{position:relative;display:grid;gap:6px;padding-bottom:56px;transform:translate3d(0,40px,-120px) rotateX(14deg);transform-origin:50% 0;transition:transform 1s var(--ease)}
+        .path>li.lit,.path>li.lit-always{transform:none}
         .what{transition:transform 1s var(--ease) .1s}
         .path>li:not(.lit):not(.lit-always) .what{transform:translateX(24px)}
-        @media (prefers-reduced-motion:reduce){.path>li{opacity:1!important;transform:none!important}.path>li .what{transform:none!important}.spine span{transform:none!important}}
+        @media (prefers-reduced-motion:reduce){.path>li{transform:none!important}.path>li .what{transform:none!important}.spine span{transform:none!important}}
+        .what h3,.yr{font-size:var(--t);line-height:1.15;letter-spacing:-.02em;font-weight:700}
         .what h3{color:var(--mute);transition:color .6s var(--ease)}
         .path>li.lit h3,.path>li.lit-always h3{color:var(--ink)}
-        .dot{position:absolute;left:-34px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--faint);transition:all .5s var(--ease)}
+        .dot{position:absolute;left:-34px;top:calc(var(--t)*.575 - 6px);width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--faint);transition:all .5s var(--ease)}
         .path>li.lit .dot{background:var(--ink);box-shadow:0 0 0 5px rgba(10,11,13,.12),0 0 16px 3px rgba(10,11,13,.25)}
-        .when{display:grid;gap:4px;font-size:13px;color:var(--mute);padding-top:4px}
-        .yr{font-weight:800;font-size:clamp(56px,9vw,120px);letter-spacing:-.05em;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(10,11,13,.3);transition:-webkit-text-stroke-color .6s var(--ease),color .6s var(--ease)}
-        .path>li.lit .yr{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
-        .what h3{font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
-        .place{color:var(--ink-2);font-weight:500;margin-top:4px}
+        .when{display:grid;gap:2px;color:var(--mute)}
+        .when .mono{font-size:13px}
+        .yr{color:var(--mute);font-variant-numeric:tabular-nums;transition:color .6s var(--ease)}
+        .path>li.lit .yr{color:var(--ink)}
+        .place{color:var(--ink-2);font-weight:500;margin-top:2px}
         .det{color:var(--ink-2);margin-top:10px;max-width:62ch;display:grid;gap:6px}
         .path .det li{display:block;padding:0 0 0 16px;position:relative;font-size:16px}
         .det li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--faint)}
         .next{padding-bottom:0}
         .nxt{border:1.5px dashed var(--faint);border-radius:26px;padding:28px;display:grid;gap:12px;justify-items:start;max-width:560px}
-        .nxt-h{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.045em;line-height:1}
-        @media (min-width:900px){
-          .path{padding-left:0;margin-left:0}
-          .spine{left:calc(240px + 20px)}
-          .path>li{grid-template-columns:240px minmax(0,1fr);gap:0 56px;padding-left:0}
-          .dot{left:calc(240px + 15px)}
-          .when{text-align:right;padding-right:0}
-          .what{padding-left:0}
-          .path>li{padding-left:0}
-          .when{grid-column:1}
-          .what,.nxt{grid-column:2}
-          .nxt{margin-left:0}
-          .path>li.next{grid-template-columns:240px minmax(0,1fr)}
-          .path>li.next .nxt{grid-column:2}
+        .nxt-h{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+        @media (min-width:720px){
+          .path{padding-left:0}
+          .spine{left:calc(var(--dc) + 19px)}
+          .path>li{grid-template-columns:var(--dc) 40px minmax(0,1fr);gap:0}
+          .when{grid-column:1;grid-row:1;text-align:right;padding-right:20px;align-self:start}
+          .dot{position:static;grid-column:2;grid-row:1;justify-self:center;margin-top:calc(var(--t)*.575 - 6px)}
+          .what,.nxt{grid-column:3;grid-row:1;padding-left:12px}
+          .nxt{margin-left:12px;padding-left:28px}
         }
       `}</style>
     </section>

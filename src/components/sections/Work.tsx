@@ -145,7 +145,7 @@ export default function Work() {
         .inner{overflow:hidden;min-height:0;display:grid;gap:24px;padding:0 22px;transition:padding .7s var(--ease)}
         .panel.on .inner{padding:24px 22px 28px}
         .l{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-        .l h3{font-size:clamp(30px,3.2vw,48px);font-weight:800;letter-spacing:-.055em;line-height:.95}
+        .l h3{font-size:clamp(30px,3.2vw,48px);font-weight:800;letter-spacing:-.03em;line-height:.95}
         .desc{color:var(--ink-2);font-size:15px;line-height:1.5}
         .feat{display:grid;gap:8px 20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:100%;font-size:14px}
         .feat li{padding-left:16px;position:relative}

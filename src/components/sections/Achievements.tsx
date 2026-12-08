@@ -124,7 +124,7 @@ export default function Achievements() {
         .txt h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
         .txt p{font-size:14px;color:var(--ink-2);margin-top:4px}
         .txt .dl{font-size:14px;color:var(--mute)}
-        .big{font-size:clamp(84px,11vw,168px);font-weight:700;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
+        .big{font-size:clamp(84px,11vw,168px);font-weight:700;letter-spacing:-.03em;line-height:.8;font-variant-numeric:tabular-nums}
         .big small{font-size:.32em;letter-spacing:-.02em;margin-left:2px;color:var(--mute)}
       `}</style>
     </section>
