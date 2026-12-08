@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_SRC = os.path.join(os.path.dirname(ROOT), "video-v6-green.mp4")
+DEFAULT_SRC = os.path.join(os.path.dirname(ROOT), "video-v9-green.mp4")
 CROP = "960:720:160:0"  # 4:3 around head+shoulders of the 1280x720 source (v6 is framed tighter), 1:1 to 960x720
 OUT_W, OUT_H = 960, 720
 CV_PY = os.path.join(ROOT, "scripts/.venv-cv/bin/python")  # python3 -m venv scripts/.venv-cv && scripts/.venv-cv/bin/pip install opencv-python-headless numpy
@@ -41,7 +41,10 @@ def read_frames(src, crop, tmp, cv_python):
     fr, cl = os.path.join(tmp, "fr"), os.path.join(tmp, "cl")
     os.makedirs(fr)
     run("-i", src, os.path.join(fr, "%03d.png"))
-    subprocess.run([cv_python, os.path.join(ROOT, "scripts/clean-badge.py"), fr, cl], check=True)
+    if os.environ.get("NO_BADGE"):
+        cl = fr  # the clip has no badge: skip the inpaint
+    else:
+        subprocess.run([cv_python, os.path.join(ROOT, "scripts/clean-badge.py"), fr, cl], check=True)
     raw = subprocess.run([FFMPEG, "-v", "error", "-framerate", str(fps), "-i", os.path.join(cl, "%03d.png"),
                           "-vf", f"crop={crop},scale={OUT_W}:{OUT_H}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True, check=True).stdout

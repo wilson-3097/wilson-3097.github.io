@@ -117,15 +117,16 @@ export default function Navigation() {
         .nav>*{pointer-events:auto}
         .pill,.menu-btn{transition:opacity .5s var(--ease),translate .5s var(--ease),visibility .5s}
         .nav:not(.show) .pill,.nav:not(.show) .menu-btn{opacity:0;translate:0 -14px;visibility:hidden;pointer-events:none}
-        .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:0}
-        .mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:0;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .4s var(--ease),color .4s var(--ease),transform .8s var(--ease)}
+        .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:0;transition:color .4s var(--ease)}
+        .nav:not(.is-scrolled) .brand{color:#fff}
+        .mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:0;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .4s var(--ease),color .4s var(--ease),transform .8s var(--ease)}
         .brand:hover .mark{transform:rotate(360deg)}
         .is-scrolled .mark{background:var(--ink);color:#fff}
         .menu-btn:hover,.brand:focus-visible .mark{background:var(--accent);color:#fff}
         .brand-name{transition:opacity .4s var(--ease),transform .4s var(--ease)}
         .is-scrolled .brand-name{opacity:0;transform:translateX(-8px);pointer-events:none}
         .pill{display:none;border-radius:999px;padding:5px;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
-        .pill,.is-scrolled .pill{background:linear-gradient(135deg,rgba(170,215,200,.22),rgba(190,205,240,.16));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 10px 30px rgba(40,70,90,.07)}
+        .pill,.is-scrolled .pill{background:linear-gradient(135deg,rgba(190,225,215,.5),rgba(200,214,245,.42));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 10px 30px rgba(40,70,90,.07)}
         .pill ul{position:relative;display:flex;gap:2px}
         .pill a{position:relative;z-index:1;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7);display:block;padding:9px 16px;font-size:14px;font-weight:500;border-radius:999px;transition:color .3s var(--ease)}
         .pill a.on{color:#fff;text-shadow:none}
