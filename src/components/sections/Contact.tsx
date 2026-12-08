@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { NAV, PROFILE } from "@/lib/data";
+import { PROFILE } from "@/lib/data";
 import { prefersReducedMotion } from "@/lib/hooks";
-import { scrollToTarget } from "@/lib/scroll";
 import SectionHead from "../ui/SectionHead";
+import Footer from "./Footer";
+import { ResumeIcon } from "../ui/Icons";
 
 const Hop = ({ text }: { text: string }) => (
   <>
@@ -24,12 +25,9 @@ const spot = (e: React.PointerEvent<HTMLElement>) => {
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
 };
 
-const THOUGHT = "Build the simple version first. Then make it survive production.";
-
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const sec = useRef<HTMLElement>(null);
-  const foot = useRef<HTMLElement>(null);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
@@ -40,15 +38,14 @@ export default function Contact() {
     }
   };
 
-  // 3D: the card stack follows the pointer, flies in from depth on scroll, and the footer name rises at the end
+  // 3D: the card stack follows the pointer, flies in from depth on scroll, and 
   useEffect(() => {
-    if (prefersReducedMotion() || !sec.current || !foot.current) return;
+    if (prefersReducedMotion() || !sec.current) return;
     gsap.registerPlugin(ScrollTrigger);
     const s = sec.current;
     const ctx = gsap.context(() => {
       gsap.fromTo(".st-card", { opacity: 0, rotateX: 55, y: 90, z: -260 }, { opacity: 1, rotateX: 0, y: 0, z: 0, stagger: 0.12, ease: "none", scrollTrigger: { trigger: ".st", start: "top 90%", end: "top 35%", scrub: true } });
       gsap.fromTo(".st-orb", { y: 120, scale: 0.6 }, { y: -40, scale: 1, ease: "none", scrollTrigger: { trigger: s, start: "top bottom", end: "bottom bottom", scrub: true } });
-      gsap.fromTo(".fw", { yPercent: 45, opacity: 0.4 }, { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: foot.current, start: "top bottom", end: "bottom bottom", scrub: true } });
     }, s.parentElement ?? s);
     const mv = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -79,9 +76,12 @@ export default function Contact() {
               <span aria-hidden="true"><Hop text="Get in" /> <em><Hop text="touch." /></em></span>
             </SectionHead>
             <p className="ct-sub rv">{PROFILE.location}. Backend and AI products, built from scratch.</p>
-            <button className="cpy rv" onClick={copy} aria-label="Copy email address">
-              <span aria-live="polite">{copied ? "Email copied" : "Copy email"}</span>
-            </button>
+            <div className="ct-act rv">
+              <button className="cpy" onClick={copy} aria-label="Copy email address">
+                <span aria-live="polite">{copied ? "Email copied" : "Copy email"}</span>
+              </button>
+              <a className="ico" href={PROFILE.resume} download aria-label="Download résumé (PDF)" data-tip="Résumé"><ResumeIcon /></a>
+            </div>
           </div>
           <div className="st">
             <div className="st-orb" aria-hidden="true" />
@@ -91,7 +91,7 @@ export default function Contact() {
                 {rows.map((r, i) => (
                   <li key={r.label} className="st-card" style={{ ["--i" as string]: i }}>
                     <a className="ct-row" href={r.href} onPointerMove={spot} {...(r.ext && { target: "_blank", rel: "noopener noreferrer" })}>
-                      <span className="ct-k mono">{r.label}</span>
+                      <span className="ct-k">{r.label}</span>
                       <span className="ct-v">{r.value}</span>
                     </a>
                   </li>
@@ -123,43 +123,14 @@ export default function Contact() {
           .ct-row:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 34px 50px -24px rgba(10,11,13,.45)}
           .ct-row:hover::before{opacity:1}
           .st-card{transition:translate .5s var(--ease)}
-          .ct-k{position:relative;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-          .ct-v{position:relative;font-size:clamp(17px,1.8vw,22px);font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
+          .ct-k{position:relative;font-size:13px;color:var(--mute)}
+          .ct-v{position:relative;font-size:clamp(17px,1.8vw,22px);font-weight:600;letter-spacing:0;overflow-wrap:anywhere}
+          .ct-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
           @media (min-width:900px){.ct{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:64px}}
           @media (prefers-reduced-motion:reduce){.st-float,.st-ring{animation:none}.st-stack{transform:none}.st-card:hover{translate:0 0 0}}
         `}</style>
       </section>
-      <footer ref={foot} className="sitefoot">
-        <div className="wrap">
-          <p className="ft-thought">{THOUGHT}</p>
-        </div>
-        <div className="wrap ft">
-          <p className="ft-name">{PROFILE.name}<span>{PROFILE.role}, {PROFILE.employer}</span></p>
-          <nav aria-label="Footer" className="ft-nav">
-            {NAV.map((n) => (
-              <a key={n.id} href={`#${n.id}`} onClick={(e) => { e.preventDefault(); scrollToTarget(n.id); }}>{n.label}</a>
-            ))}
-          </nav>
-          <a className="ft-top" href="#top" onClick={(e) => { e.preventDefault(); scrollToTarget("top"); }}>Back to top</a>
-        </div>
-        <div className="fw" aria-hidden="true">{PROFILE.name.toUpperCase()}</div>
-        <p className="wrap ft-c">© {new Date().getFullYear()} {PROFILE.name}. Built with Next.js, GSAP and Lenis.</p>
-        <style>{`
-          .sitefoot{position:relative;overflow:hidden;border-top:1px solid var(--line);padding-top:40px;font-size:14px}
-          .ft-thought{max-width:22ch;font-weight:800;font-size:clamp(26px,3.6vw,52px);letter-spacing:-.02em;line-height:1.02;margin-bottom:36px}
-          .ft{display:grid;gap:20px;align-items:start}
-          .ft-name{font-weight:700;font-size:18px;letter-spacing:-.02em}
-          .ft-name span{display:block;font-weight:500;font-size:14px;color:var(--mute);letter-spacing:0}
-          .ft-nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-          .sitefoot a{position:relative;width:fit-content;color:var(--ink-2);transition:color .3s}
-          .sitefoot a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-          .sitefoot a:hover{color:var(--ink)}
-          .sitefoot a:hover::after{transform:scaleX(1)}
-          .fw{margin-top:24px;text-align:center;font-weight:800;font-size:min(12.6vw,210px);letter-spacing:-.02em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(10,11,13,.22);user-select:none;pointer-events:none}
-          .ft-c{position:relative;z-index:1;padding-block:14px 22px;color:var(--mute);font-size:14px}
-          @media (min-width:800px){.ft{grid-template-columns:1.2fr 1.4fr auto;align-items:center}.ft-top{justify-self:end}}
-        `}</style>
-      </footer>
+      <Footer />
     </>
   );
 }

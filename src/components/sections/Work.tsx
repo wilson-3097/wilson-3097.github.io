@@ -20,6 +20,18 @@ function Inner({ kind }: { kind: Project["ui"] }) {
         <div className="mu-chip">Generate flow</div>
       </div>
     );
+  if (kind === "stack")
+    return (
+      <div className="mu">
+        <div className="mu-bar"><i /><i /><i /><b>toddle-backend</b></div>
+        <div className="mu-flow">
+          {["Weekly planners", "Unit planning", "Planning Insights", "And more: 12 modules"].map((l, i) => (
+            <div key={l} style={{ ["--k" as string]: i }}>{l}</div>
+          ))}
+        </div>
+        <div className="mu-chip">Zero-downtime migrations</div>
+      </div>
+    );
   if (kind === "hub")
     return (
       <div className="mu">
@@ -133,31 +145,31 @@ export default function Work() {
         .panel.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 40%,transparent),0 40px 80px -36px var(--pc)}
         .panel:hover .hn{transform:scale(1.2)}
         .hn{transition:transform .4s var(--ease)}
-        .kick{font:600 14px var(--f-mono),monospace;color:var(--ink-2)}
+        .kick{font:600 14px var(--f-sans),system-ui,sans-serif;color:var(--ink-2)}
         .whead{display:flex;align-items:center;gap:16px;width:100%;padding:20px 22px;text-align:left}
         .hn{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--pc) 65%,#000)}
-        .ht{font-size:20px;font-weight:700;letter-spacing:-.03em;flex:1}
+        .ht{font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:21px;letter-spacing:0;flex:1}
         .plus{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:20px;transition:transform .6s var(--ease),background .3s,color .3s}
         .whead:hover .plus{transform:rotate(90deg);background:var(--ink);color:#fff}
         .panel.on .whead{display:none}
         .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
         .panel.on .body{grid-template-rows:1fr}
-        .inner{overflow:hidden;min-height:0;display:grid;gap:24px;padding:0 22px;transition:padding .7s var(--ease)}
+        .inner{overflow:hidden;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:0 22px;transition:padding .7s var(--ease)}
         .panel.on .inner{padding:24px 22px 28px}
         .l{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-        .l h3{font-size:clamp(30px,3.2vw,48px);font-weight:800;letter-spacing:-.03em;line-height:.95}
+        .l h3{font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:clamp(30px,3.2vw,48px);letter-spacing:0;line-height:.95}
         .desc{color:var(--ink-2);font-size:15px;line-height:1.5}
         .feat{display:grid;gap:8px 20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:100%;font-size:14px}
         .feat li{padding-left:16px;position:relative}
         .feat li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--pc);transform:rotate(45deg)}
         .tech{display:flex;flex-wrap:wrap;gap:8px}
-        .tech li{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px}
+        .tech li{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
         .tech svg{color:var(--ink-2)}
-        .r{position:relative;border-radius:22px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--pc) 35%,transparent) 1px,transparent 1.4px) 0 0/18px 18px,linear-gradient(150deg,color-mix(in srgb,var(--pc) 24%,#fff),color-mix(in srgb,var(--pc) 7%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 35%,transparent);padding:14px;min-height:260px;display:flex;flex-direction:column;clip-path:inset(0 100% 0 0 round 20px);transition:clip-path 1s var(--ease) .15s}
+        .r{min-width:0;position:relative;border-radius:22px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--pc) 35%,transparent) 1px,transparent 1.4px) 0 0/18px 18px,linear-gradient(150deg,color-mix(in srgb,var(--pc) 24%,#fff),color-mix(in srgb,var(--pc) 7%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 35%,transparent);padding:14px;min-height:260px;display:flex;flex-direction:column;clip-path:inset(0 100% 0 0 round 20px);transition:clip-path 1s var(--ease) .15s}
         .panel.on .r{clip-path:inset(0 0 0 0 round 20px)}
-        .lbl{position:absolute;right:14px;top:12px;height:30px;padding:0 14px;border-radius:999px;font:600 12px var(--f-mono),monospace;background:var(--pc);color:#fff;z-index:2;transition:transform .3s var(--ease),filter .3s}
+        .lbl{position:absolute;right:14px;top:12px;height:30px;padding:0 14px;border-radius:999px;font:600 14px var(--f-sans),system-ui,sans-serif;background:var(--pc);color:#fff;z-index:2;transition:transform .3s var(--ease),filter .3s}
         .lbl:hover{transform:scale(1.06);filter:brightness(1.08)}
-                @media (min-width:900px) and (max-height:780px){.desc{font-size:14px}.feat li:nth-child(n+3){display:none}.l{gap:8px}}
+                @media (min-width:1200px) and (max-height:780px){.desc{font-size:14px}.feat li:nth-child(n+3){display:none}.l{gap:8px}}
         .mu-wrap{flex:1;display:flex;flex-direction:column}
         .mu{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;font-size:13px;margin-top:40px}
         .mu-bar{display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -171,12 +183,12 @@ export default function Work() {
         .mu-row em{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--pc),color-mix(in srgb,var(--pc) 25%,#fff))}
         .mu-chip{align-self:flex-start;background:var(--pc);color:#fff;border-radius:99px;padding:7px 14px;font-weight:600}
         .mu-tree{background:#0f1a2e;border-radius:12px;padding:14px;color:#d9d7d2;font:12px/1.8 var(--f-mono),monospace;overflow:hidden}
-        .mu-tree li{animation:rise .7s var(--ease) both;animation-delay:calc(var(--k)*120ms + .4s);white-space:nowrap}
+        .mu-tree li{overflow:hidden;text-overflow:ellipsis;animation:rise .7s var(--ease) both;animation-delay:calc(var(--k)*120ms + .4s);white-space:nowrap}
         .mu-tree .tn::before{content:"> ";color:var(--pc)}
         .mu-tree li:hover{color:#fff;transform:translateX(6px)}
         .mu-tree em{font-style:normal;color:var(--faint);margin-left:10px}
         .mu-note{font:500 11px var(--f-mono),monospace;color:var(--mute)}
-        .why{font-weight:700;font-size:15px;letter-spacing:-.01em}
+        .why{font-weight:700;font-size:15px;letter-spacing:0}
         .mu-term{background:var(--ink);border-radius:12px;padding:14px;color:#d9d7d2;font:12px/1.9 var(--f-mono),monospace}
         .mu-term p{animation:rise .8s var(--ease) both;animation-delay:calc(var(--k)*160ms + .4s)}
         .mu-term span{color:var(--faint)}
@@ -188,10 +200,10 @@ export default function Work() {
         .mu-bars i{flex:1;border-radius:6px 6px 0 0;background:var(--pc);opacity:.85;transform-origin:bottom;animation:grow .9s var(--ease) both;animation-delay:calc(var(--k)*90ms + .6s)}
         @keyframes rise{from{opacity:0;transform:translateY(10px)}}
         @keyframes grow{from{transform:scaleY(0)}}
-        @media (min-width:900px){
+        @media (min-width:1200px){
           .gallery{flex-direction:row;height:min(84svh,660px);gap:12px}
           .panel{flex:1;min-width:0;transition:flex .8s var(--ease),box-shadow .6s var(--ease)}
-          .panel.on{flex:8}
+          .panel.on{flex:9}
           .whead{position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 0;z-index:2}
           .panel.on .whead{display:flex;opacity:0;pointer-events:none}
           .ht{writing-mode:vertical-rl;transform:rotate(180deg);flex:1;display:flex;align-items:center;font-size:18px;white-space:nowrap;padding:18px 0}
@@ -199,7 +211,7 @@ export default function Work() {
           .plus{order:3}
           .body{position:absolute;inset:0;display:block;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
           .panel.on .body{opacity:1;pointer-events:auto;transition-delay:.25s}
-          .inner{height:100%;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding:30px 36px;overflow:hidden;gap:28px;min-width:min(820px,60vw)}
+          .inner{height:100%;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding:30px 36px;overflow:hidden;gap:28px}
           .panel.on .inner{padding:30px 36px}
           .r{min-height:0;align-self:center}
           .l{justify-content:center}

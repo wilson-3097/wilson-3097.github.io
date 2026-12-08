@@ -98,7 +98,7 @@ export default function Achievements() {
               <div className="txt">
                 <h3>{a.label}</h3>
                 <p>{a.caption}</p>
-                <p className="mono dl">{a.detail}</p>
+                <p className="dl">{a.detail}</p>
               </div>
               <CountUp to={a.value} suffix={a.suffix} go={seen[i]} />
             </div>
@@ -121,11 +121,11 @@ export default function Achievements() {
         .lt svg{color:var(--ink)}
         .ix{font-size:14px;color:var(--mute)}
         .bot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-        .txt h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+        .txt h3{font-size:19px;font-weight:700;letter-spacing:0;line-height:1.15}
         .txt p{font-size:14px;color:var(--ink-2);margin-top:4px}
         .txt .dl{font-size:14px;color:var(--mute)}
-        .big{font-size:clamp(84px,11vw,168px);font-weight:700;letter-spacing:-.03em;line-height:.8;font-variant-numeric:tabular-nums}
-        .big small{font-size:.32em;letter-spacing:-.02em;margin-left:2px;color:var(--mute)}
+        .big{font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:clamp(84px,11vw,168px);letter-spacing:0;line-height:.8;font-variant-numeric:tabular-nums}
+        .big small{font-size:.32em;letter-spacing:0;margin-left:2px;color:var(--mute)}
       `}</style>
     </section>
   );

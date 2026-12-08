@@ -39,22 +39,20 @@ export function ScrollProvider() {
     const hero = gsap.context(() => {
       const sc = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
       gsap.to(".hero .far", { yPercent: -14, ease: "none", scrollTrigger: sc });
-      gsap.to(".hero .copy", { yPercent: -22, ease: "none", scrollTrigger: sc });
       gsap.to(".hero .role", { yPercent: 18, ease: "none", scrollTrigger: sc });
-      gsap.utils.toArray<HTMLElement>(".hero .hc").forEach((c) => gsap.to(c, { y: -260 * Number(c.dataset.d || 0.5), ease: "none", scrollTrigger: sc }));
       if (vid) gsap.to(vid, { yPercent: -6, scale: 0.94, opacity: 0.55, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     });
 
     // soft magnetic hover on buttons (fine pointers only)
     const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
     const move = (e: PointerEvent) => {
-      const b = (e.target as Element | null)?.closest<HTMLElement>(".btn, .arr, .snd");
+      const b = (e.target as Element | null)?.closest<HTMLElement>(".btn, .arr, .snd, .ico");
       if (!b) return;
       const r = b.getBoundingClientRect();
       gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.18, y: (e.clientY - r.top - r.height / 2) * 0.28, duration: 0.45, ease: "power3.out", overwrite: "auto" });
     };
     const out = (e: PointerEvent) => {
-      const b = (e.target as Element | null)?.closest<HTMLElement>(".btn, .arr, .snd");
+      const b = (e.target as Element | null)?.closest<HTMLElement>(".btn, .arr, .snd, .ico");
       if (b) gsap.to(b, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1,0.5)", overwrite: "auto" });
     };
     if (fine) {

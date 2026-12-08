@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  devIndicators: false, // no dev badge in the corner
   ...(exportStatic && { output: "export", trailingSlash: true, images: { unoptimized: true } }),
 };
 export default nextConfig;

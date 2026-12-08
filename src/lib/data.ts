@@ -55,7 +55,7 @@ export const SKILLS: Skill[] = [
   { tier: 1, group: "AI", name: "LLM agents and multi-agent orchestration", logo: "orchestra", detail: "Built a 10-agent Claude Code review loop and Clickwright's three-agent system; now connecting agents across Toddle's product modules." },
   { tier: 1, group: "Backend", name: "TypeScript", logo: "typescript", detail: "The language of the Claude Agentic Harness and Clickwright." },
   { tier: 1, group: "Backend", name: "Node.js", logo: "nodejs", detail: "Core of my backend stack, paired with TypeScript." },
-  { tier: 1, group: "Data", name: "PostgreSQL", logo: "postgresql", detail: "Own the PostgreSQL data layer, including schema design and zero-downtime migrations." },
+  { tier: 1, group: "Data", name: "PostgreSQL", logo: "postgresql", detail: "Complex scripts and zero-downtime migrations across 12 modules." },
   { tier: 1, group: "Backend", name: "Temporal", logo: "temporal", detail: "Set up Temporal workflow orchestration at Toddle and built developer utility libraries that sped up team adoption." },
   { tier: 1, group: "Backend", name: "System design", logo: "blocks", detail: "Architected platform revamps: translation for 10+ languages, a class planner redesign and a flexible course structure system." },
   { tier: 2, group: "AI", name: "Claude, Gemini and OpenAI APIs", logo: "claude", detail: "Claude and Gemini APIs power Clickwright; the OpenAI API is also in my stack." },
@@ -86,7 +86,7 @@ export type Project = {
   why?: string; // one-line differentiator
   github?: string;
   githubLabel?: string;
-  ui: "flow" | "tree" | "pipeline" | "hub";
+  ui: "flow" | "tree" | "pipeline" | "hub" | "stack";
   accent: string; // card colour
 };
 
@@ -174,22 +174,71 @@ export const PROJECTS: Project[] = [
     ui: "hub",
     accent: "#0fb27a",
   },
+  {
+    id: "toddle",
+    short: "Backend",
+    index: "05",
+    title: "Toddle backend platform",
+    kicker: "Toddle · Lead",
+    description:
+      "Designed and built the backend architecture for weekly planners, unit planning, Planning Insights and more, and lead the complete backend for a team spanning 12 modules. Ran database migrations and worked deep in the database with complex scripts, including zero-downtime migrations.",
+    features: [
+      "Weekly planners, unit planning, Planning Insights and more",
+      "Complete backend for 12 modules",
+      "Led 4 products end to end",
+      "Zero-downtime database migrations",
+    ],
+    tech: [],
+    ui: "stack",
+    accent: "#0a8fb0",
+  },
 ];
 
-export type Stop = { when: string; title: string; place: string; bullets: string[]; kind: "work" };
+export type Sub = { title: string; place: string; when: string; bullets: string[] };
+export type Stop = { when: string; year?: string; title: string; place: string; bullets: string[]; subs?: Sub[]; kind: "work" };
 
 // Chronological by start date: education and experience as one path.
 export const TIMELINE: Stop[] = [
   {
-    when: "May 2020 – Oct 2020",
-    title: "Backend Intern",
-    place: "Green Turtle Gaming Technologies · Remote",
-    bullets: ["Built backend systems for a real-time multiplayer Rummy game.", "Gameplay logic, table management, matchmaking and move validation."],
+    when: "Apr 2020 – Oct 2020",
+    year: "2020",
+    title: "Three internships",
+    place: "",
+    bullets: [],
+    subs: [
+      {
+        title: "SDE Intern",
+        place: "Intellify · Delhi",
+        when: "Apr – Jul 2020",
+        bullets: ["Designed and implemented APIs with the backend team.", "Managed code on Heroku and AWS."],
+      },
+      {
+        title: "Backend Intern",
+        place: "Green Turtle Gaming Technologies · Remote",
+        when: "May – Oct 2020",
+        bullets: ["Built backend systems for a real-time multiplayer Rummy game.", "Gameplay logic, table management, matchmaking and move validation.", "Integrated the Google Translate API to make a project multi-lingual."],
+      },
+      {
+        title: "Back End Developer (internship)",
+        place: "Hashtaglearn · Bengaluru",
+        when: "Aug – Oct 2020",
+        bullets: ["First backend developer at the startup.", "Set up the Django REST backend from scratch."],
+      },
+    ],
     kind: "work",
   },
   {
-    when: "Jan 2021 – Jun 2024",
-    title: "Software Engineer, SDE Intern",
+    when: "Jan 2021 – Jun 2021",
+    year: "2021",
+    title: "SDE Intern",
+    place: "Toddle - Your Teaching Partner · Bengaluru",
+    bullets: ["Built the MYP projects backend: APIs and the scheduling engine."],
+    kind: "work",
+  },
+  {
+    when: "Jul 2021 – Jun 2024",
+    year: "2021–24",
+    title: "Software Engineer",
     place: "Toddle - Your Teaching Partner · Bengaluru",
     bullets: [
       "Owned curriculum data used across 5+ product modules, with backward compatibility and zero-downtime migrations.",
@@ -214,9 +263,10 @@ export const TIMELINE: Stop[] = [
     title: "Lead Software Engineer",
     place: "Toddle - Your Teaching Partner · Bengaluru",
     bullets: [
-      "Lead engineering across four products, from requirements and architecture through deployment.",
+      "Designed and built the backend architecture for weekly planners, unit planning, Planning Insights and more.",
+      "Led 4 products end to end, and lead the complete backend for a team spanning 12 modules.",
+      "Ran database migrations and worked deep in the database with complex scripts, including zero-downtime migrations.",
       "Building a centralised AI assistant that connects agents across product modules.",
-      "Own the PostgreSQL data layer, including zero-downtime migrations.",
     ],
     kind: "work",
   },

@@ -128,7 +128,7 @@ function Lanyard() {
         .rope{width:2px;background:var(--faint)}
         .strap{width:30px;height:56px;background:var(--ink);border-radius:4px;overflow:hidden;position:relative}
         .strap-txt{position:absolute;inset:0;display:flex;flex-direction:column;animation:strap 9s linear infinite}
-        .strap-txt span{writing-mode:vertical-rl;font:600 9px/30px var(--f-mono),monospace;color:#fff;letter-spacing:.08em;white-space:nowrap;text-align:left;flex:none;transform:rotate(180deg)}
+        .strap-txt span{writing-mode:vertical-rl;font:600 9px/30px var(--f-mono),monospace;color:#fff;white-space:nowrap;text-align:left;flex:none;transform:rotate(180deg)}
         @keyframes strap{to{transform:translateY(-50%)}}
         .clip{width:20px;height:26px;border-radius:5px 5px 9px 9px;background:linear-gradient(90deg,#8d8b86,#e2e0db 45%,#9a9893);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);margin-top:-2px;position:relative;z-index:2}
         .clip::after{content:"";position:absolute;left:50%;bottom:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
@@ -141,7 +141,7 @@ function Lanyard() {
         .ring{width:136px;height:164px;padding:4px;border-radius:26px;background:linear-gradient(160deg,#cfcdc8,#f2f0ec 50%,#b9b7b2);box-shadow:0 0 0 6px rgba(13,13,13,.04),0 10px 30px rgba(13,13,13,.14);overflow:hidden}
         .ring img{width:100%;height:100%;object-fit:cover;border-radius:22px;transition:transform .8s var(--ease);display:block}
         .id:hover .ring img{transform:scale(1.07)}
-        .front h3{margin-top:14px;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+        .front h3{font-family:var(--f-display),Georgia,serif;font-weight:400;margin-top:14px;font-size:24px;letter-spacing:-.01em;line-height:1.1}
         .role-l{font-size:13px;color:var(--mute)}
         .front dl{margin:10px 0 0;width:100%;padding:0 26px;display:grid;gap:3px;font:400 11px/1.4 var(--f-mono),monospace}
         .front dl div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:3px}
@@ -153,7 +153,7 @@ function Lanyard() {
         .back ul{margin:20px 22px 0;display:grid;gap:10px;font-size:14px;line-height:1.35}
         .back li{padding-left:14px;position:relative}
         .back li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--ink)}
-        .sig{margin:auto 22px 0;font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+        .sig{margin:auto 22px 0;font-weight:800;font-size:26px;letter-spacing:0;line-height:1;color:var(--ink)}
         .found{margin:10px 22px 20px;font:400 10.5px/1.4 var(--f-mono),monospace;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
         @media (max-width:380px){.id-hit,.face{width:280px}}
       `}</style>
@@ -164,8 +164,8 @@ function Lanyard() {
 const METRICS = [
   { to: 6, suffix: "", label: "Years building backend and AI products" },
   { to: 4, suffix: "", label: "Products led end to end" },
+  { to: 12, suffix: "", label: "Backend modules, led as one team" },
   { to: 90, suffix: "%", label: "Less teacher planning effort with the AI planner" },
-  { to: 10, suffix: "", label: "Claude Code agents in the open-source harness" },
 ];
 
 // pointer-following light on a fact card (CSS vars only)
@@ -200,8 +200,9 @@ export default function About() {
     <section id="about" ref={root} className="sec about" aria-labelledby="about-h">
       <div className="wrap">
         <SectionHead n="01" label="About">
-          <span id="about-h">About <em>me.</em></span>
+          <span id="about-h">Hours of planning, <em>down to minutes.</em></span>
         </SectionHead>
+        <p className="lead">I built the AI that cut teacher planning effort by 90% across thousands of schools.</p>
         <div className="grid">
           <div className="left">
             <h3 className="hi">Hi, I&apos;m {PROFILE.first}.</h3>
@@ -238,9 +239,10 @@ export default function About() {
       </div>
       <style>{`
         .about{overflow:clip}
+        .lead{margin-top:20px;max-width:34ch;font-size:clamp(19px,1.8vw,24px);line-height:1.4;color:var(--ink-2)}
         .about .grid{display:grid;gap:48px;margin-top:56px;grid-template-columns:minmax(0,1fr)}
         .about .left{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-        .hi{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+        .hi{font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,40px);letter-spacing:0;line-height:1.05}
         .about .left p{color:var(--ink-2)}
         .about .split{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--ink)}
         .about .extra{color:var(--mute)!important}
@@ -251,13 +253,13 @@ export default function About() {
         .fact::before{content:"";position:absolute;inset:0;background:radial-gradient(180px circle at var(--mx) var(--my),rgba(10,11,13,.1),transparent 70%);opacity:0;transition:opacity .3s}
         .fact:hover{translate:6px 0;box-shadow:inset 0 0 0 1.5px var(--ink),0 18px 30px -20px rgba(10,11,13,.4)}
         .fact:hover::before{opacity:1}
-        .right dt{position:relative;font:500 12px var(--f-mono),monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+        .right dt{position:relative;font:500 14px var(--f-sans),system-ui,sans-serif;color:var(--mute)}
         .right dd{position:relative;margin:0;font-weight:600;overflow-wrap:anywhere}
         .u{text-decoration:underline;text-underline-offset:3px}
-        blockquote{margin:6px 0 0;font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+        blockquote{margin:6px 0 0;font-weight:700;font-size:22px;letter-spacing:0;line-height:1.15;color:var(--ink)}
         .mx{display:grid;gap:12px;margin-top:64px;grid-template-columns:repeat(2,minmax(0,1fr))}
         .mx li{padding:22px 4px 0;border-top:1.5px solid var(--ink)}
-        .mx-v{display:block;font-weight:800;font-size:clamp(48px,6vw,92px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+        .mx-v{font-family:var(--f-display),Georgia,serif;font-weight:400;display:block;font-size:clamp(48px,6vw,92px);letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
         .mx-l{display:block;margin-top:10px;max-width:22ch;font-size:14px;color:var(--ink-2)}
         @media (min-width:1000px){.about .grid{grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:48px;align-items:stretch}.mx{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
       `}</style>

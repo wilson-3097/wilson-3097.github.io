@@ -4,9 +4,9 @@ const SITE = process.argv[2] ?? "http://localhost:3010/";
 const b = await chromium.launch({ channel: "chrome" });
 let fails = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
-for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1280, 800], [1920, 1080]]) {
+for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1050, 800], [1280, 800], [1440, 900], [1920, 1080]]) {
   const mobile = w < 900;
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: mobile, acceptDownloads: true });
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: mobile, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"] });
   const p = await ctx.newPage();
   const errs = [];
   p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
@@ -21,6 +21,12 @@ for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1280, 800], [1920, 1
   ok(await p.isVisible('button[aria-label="Replay intro video"]'), T + "replay button visible");
   await p.click('button[aria-label="Replay intro video"]'); await p.waitForTimeout(600);
   ok(await p.evaluate(() => { const v = document.querySelector("video"); return !v.ended && v.currentTime < 3; }), T + "replay restarts video");
+  // hero: name only, nav hidden over the hero, no "Let's talk" button, glass chips present
+  ok(await p.getAttribute("#top h1", "aria-label") === "Wilson Patro", T + "hero h1 is the name");
+  ok(!(await p.$('#top a[href="#contact"]')), T + "no Let's talk in hero");
+  ok(await p.evaluate((m) => getComputedStyle(document.querySelector(m ? ".menu-btn" : ".pill")).visibility === "hidden", mobile), T + "nav hidden over hero");
+  ok((await p.$$("#top .hc")).length === 5, T + "5 hero chips");
+  ok((await p.$$("#top a, #top button:not([data-sound])")).length === 0, T + "hero has no links or buttons besides play/pause");
   // sweep for reveals + overflow
   const H = await p.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < H; y += h * 0.7) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(150); }
@@ -38,6 +44,20 @@ for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1280, 800], [1920, 1
     const h2 = await p.evaluate((id) => { const e = document.querySelector(`#${id} h2, #${id} h1`); return e ? e.getBoundingClientRect().top : 999; }, id);
     ok(h2 > 60 || h2 === 999, T + `${id} heading not under nav (top=${Math.round(h2)})`);
   }
+  // résumé in the nav, floating back-to-top, footer icons + copy
+  ok(!!(await p.$('.pill a.rs[download][href$=".pdf"][aria-label="Download résumé (PDF)"]')) && !!(await p.$('#menu-overlay a[download][aria-label="Download résumé (PDF)"]')), T + "nav has résumé download");
+  await p.evaluate(() => scrollTo(0, 1200)); await p.waitForTimeout(1200);
+  ok(await p.isVisible('button[aria-label="Back to top"]'), T + "back-to-top visible after scroll");
+  await p.evaluate(() => document.querySelector('button[aria-label="Back to top"]').click()); await p.waitForTimeout(2200);
+  ok(await p.evaluate(() => scrollY) < 5, T + "back-to-top returns to y=0");
+  ok(!(await p.isVisible('button[aria-label="Back to top"]')), T + "back-to-top hidden at top");
+  await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(1500);
+  const icons = await p.$$eval("footer a.ico", (a) => a.map((x) => !!x.getAttribute("aria-label") && !!x.getAttribute("href")));
+  ok(icons.length >= 5 && icons.every(Boolean), T + `footer icon links have labels + hrefs (${icons.length})`);
+  ok((await p.$$eval("footer .f-tl", (a) => a.map((x) => x.getAttribute("href")))).length === 4, T + "terminal links present");
+  await p.evaluate(() => [...document.querySelectorAll("footer button")].find((b) => /copy email/i.test(b.textContent)).click()); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => /Copied/.test(document.querySelector("footer").textContent)), T + "footer copy email confirms");
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), T + "no horizontal overflow at footer");
   // logo
   await p.click(".brand"); await p.waitForTimeout(2000);
   ok(await p.evaluate(() => scrollY) < 5, T + "logo scrolls to top");
@@ -56,9 +76,25 @@ for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1280, 800], [1920, 1
     ok((await tiles[9].getAttribute("aria-pressed")) === "true", T + "hover selects tile + inspector");
   }
   // work: accordion panels
-  ok((await p.$$("#work .panel")).length === 4, T + "4 work panels");
+  ok((await p.$$("#work .panel")).length === 5, T + "5 work panels");
   ok(await p.isVisible("#work h2"), T + "work header visible");
   ok((await p.$$eval('#work a[href="https://github.com/wilson-3097/Clickwright"]', (a) => a.length)) === 1, T + "Clickwright GitHub link present");
+  // every panel opened: the preview card and its Replay pill sit fully inside the panel and the viewport
+  await p.evaluate(() => document.getElementById("work").scrollIntoView()); await p.waitForTimeout(600);
+  const np = (await p.$$("#work .panel")).length;
+  for (let i = 0; i < np; i++) {
+    await p.evaluate((i) => document.querySelectorAll("#work .panel")[i].scrollIntoView({ block: "center" }), i); await p.waitForTimeout(300);
+    if (!(await p.evaluate((i) => document.querySelectorAll("#work .panel")[i].classList.contains("on"), i))) await p.evaluate((i) => document.querySelectorAll("#work .panel")[i].querySelector(".whead").click(), i);
+    await p.waitForTimeout(1500);
+    if (!(await p.evaluate((i) => document.querySelectorAll("#work .panel")[i].classList.contains("on"), i))) { await p.evaluate((i) => document.querySelectorAll("#work .panel")[i].querySelector(".whead").click(), i); await p.waitForTimeout(1500); }
+    let r = null, good = false;
+    for (let k = 0; k < 4 && !good; k++) { // the accordion animates: allow it to settle
+      r = await p.evaluate((i) => { const pn = document.querySelectorAll("#work .panel")[i], c = pn.querySelector(".r"), l = pn.querySelector(".lbl"); const a = pn.getBoundingClientRect(), b = c.getBoundingClientRect(), d = l.getBoundingClientRect(); return { on: pn.classList.contains("on"), pr: a.right, cr: b.right, cl: b.left, pl: a.left, lr: d.right, vw: innerWidth }; }, i);
+      good = r.on && r.cr <= r.pr - 8 && r.cl >= r.pl && r.lr <= r.cr && r.lr <= r.vw;
+      if (!good) await p.waitForTimeout(700);
+    }
+    ok(good, T + `work panel ${i + 1} card inside panel (card ${Math.round(r.cl)}-${Math.round(r.cr)}, panel ${Math.round(r.pl)}-${Math.round(r.pr)}, on=${r.on})`);
+  }
   // journey
   await p.evaluate(() => document.getElementById("experience").scrollIntoView()); await p.waitForTimeout(300);
   await p.evaluate(() => scrollTo(0, document.getElementById("experience").offsetTop + document.getElementById("experience").offsetHeight - innerHeight)); await p.waitForTimeout(1500);

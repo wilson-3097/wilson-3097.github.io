@@ -1,17 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/lib/data";
-import { scrollToTarget } from "@/lib/scroll";
+import { ChevronDownIcon } from "../ui/Icons";
 import { prefersReducedMotion } from "@/lib/hooks";
 import { gsap } from "gsap";
 
+// d = depth (parallax strength); alt = optional second value the chip cycles to
 const CHIPS = [
-  { k: "Experience", v: "6 years, 4 products led", cls: "c1 hl", d: 0.6, b: 6 },
-  { k: "Based in", v: "Bengaluru", cls: "c2", d: 0.25, b: 7 },
-  { k: "Now at", v: "Toddle", cls: "c3", d: 0.8, b: 5.5 },
-  { k: "Open source", v: "Claude Agentic Harness", cls: "c4", d: 0.5, b: 6.5 },
-  { k: "Click-a-thon India 2026", v: "Clickwright, 2nd place", cls: "c5", d: 0.9, b: 7.5 },
+  { k: "Experience", v: "6 years, 4 products led", alt: ["Backend", "12 modules led"], cls: "c1 hl", d: 0.6 },
+  { k: "Based in", v: "Bengaluru", cls: "c2 hm", d: 0.25 },
+  { k: "Now at", v: "Toddle", alt: ["Role", "Lead Software Engineer"], cls: "c3", d: 0.8 },
+  { k: "Open source", v: "Claude Agentic Harness", cls: "c4 hm", d: 0.5 },
+  { k: "Click-a-thon India 2026", v: "Clickwright, 2nd place", cls: "c5", d: 0.9 },
 ];
+const FIRST = PROFILE.name.split(" ")[0], LAST = PROFILE.name.split(" ")[1];
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -19,7 +21,6 @@ export default function Hero() {
   const [playing, setPlaying] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [ended, setEnded] = useState(false);
-  const [muted, setMuted] = useState(true);
   const cv = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false); // first cut-out frame painted: the poster steps aside
   const [ratio, setRatio] = useState("960 / 720"); // follows the real video, so a new crop needs no code change
@@ -88,10 +89,15 @@ export default function Hero() {
       if (v.readyState < 2 || !v.videoWidth) return;
       const w = v.videoWidth / 2;
       if (c.width !== w || c.height !== v.videoHeight) { c.width = w; c.height = v.videoHeight; gl.viewport(0, 0, w, v.videoHeight); }
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+      } catch {
+        stop = true; setReady(false); return; // video frames cannot be uploaded here: the cut-out poster stays, audio still plays
+      }
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (gl.isContextLost()) { setReady(false); return; }
       if (!shown) { shown = true; setReady(true); }
     };
     const tick = () => {
@@ -99,12 +105,15 @@ export default function Hero() {
       draw();
       raf = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
     };
+    const lost = (e: Event) => { e.preventDefault(); stop = true; setReady(false); };
+    c.addEventListener("webglcontextlost", lost);
     tick();
     const once = () => draw(); // paused/seeked/first-frame states
     const evs = ["loadeddata", "seeked", "play", "ended"];
     evs.forEach((e) => v.addEventListener(e, once));
     return () => {
       stop = true;
+      c.removeEventListener("webglcontextlost", lost);
       evs.forEach((e) => v.removeEventListener(e, once));
       if (v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(raf); else cancelAnimationFrame(raf);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
@@ -141,11 +150,100 @@ export default function Hero() {
       to(q(".aur"), nx * -30, ny * -20, 1.6);
       to(q(".role"), nx * -26, ny * -14);
       to(q(".stage"), nx * 14, ny * 8, 1);
-      to(q(".copy"), nx * 12, ny * 8, 1);
-      q(".hc").forEach((c) => { const d = Number(c.dataset.d || 0.5); to(c, nx * d * 90, ny * d * 60, 1 + d); });
     };
     addEventListener("pointermove", mv, { passive: true });
     return () => removeEventListener("pointermove", mv);
+  }, []);
+
+  // chips + name letters: one ticker (transform only), paused while the hero is off screen
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const chips = gsap.utils.toArray<HTMLElement>(".hc", el);
+    const letters = gsap.utils.toArray<HTMLElement>(".ch", el);
+    if (prefersReducedMotion()) { gsap.set([...chips, ...letters], { clearProps: "all", opacity: 1 }); return; }
+    const wide = matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)");
+    const ctx = gsap.context(() => {
+      gsap.fromTo(letters, { yPercent: 115, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 1.2, ease: "power4.out", stagger: 0.06, delay: 0.15, onComplete: () => el.classList.add("nm") });
+      gsap.fromTo(chips, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 1, ease: "back.out(1.9)", stagger: 0.14, delay: 0.9 });
+      // two chips swap their value every few seconds (blur-free slide swap)
+      chips.forEach((c, i) => {
+        const alt = c.dataset.alt?.split("|"), b = c.querySelector<HTMLElement>(".cv b"), k = c.querySelector<HTMLElement>(".ck");
+        if (!alt || !b || !k) return;
+        // label and value swap together, so each pair reads as a sentence
+        const pairs = [[k.textContent ?? "", b.textContent ?? ""], alt];
+        let n = 0;
+        gsap.delayedCall(3 + i, function loop() {
+          n = (n + 1) % 2;
+          gsap.timeline({ onComplete: () => { gsap.delayedCall(4.2, loop); } })
+            .to([k, b], { yPercent: -60, opacity: 0, duration: 0.3, ease: "power2.in" })
+            .call(() => { k.textContent = pairs[n][0]; b.textContent = pairs[n][1]; })
+            .fromTo([k, b], { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" });
+        });
+      });
+    }, el);
+
+    // per-chip state: orbit/float phase and base centre (for the pointer push)
+    const st = chips.map((c, i) => ({
+      c, inner: c.firstElementChild as HTMLElement, d: Number(c.dataset.d || 0.5),
+      ph: i * 1.7, sp: 0.35 + (i % 3) * 0.12, ax: 10 + (i % 2) * 8, ay: 12 + (i % 3) * 5, rot: 1.2 + (i % 2),
+      x: 0, y: 0, bx: 0, by: 0,
+    }));
+    const lt = letters.map((l) => ({ l, cx: 0, cy: 0, y: 0, r: 0 }));
+    const m = { x: -9999, y: -9999, nx: 0, ny: 0, sx: 0, sy: 0 };
+    const measure = () => {
+      st.forEach((o) => { const r = o.c.getBoundingClientRect(); o.bx = r.left + r.width / 2 - o.x; o.by = r.top + scrollY + r.height / 2 - o.y; });
+      lt.forEach((o) => { const r = o.l.getBoundingClientRect(); o.cx = r.left + r.width / 2; o.cy = r.top + r.height / 2 - o.y + scrollY; });
+    };
+    measure();
+    addEventListener("resize", measure);
+    const mv = (e: PointerEvent) => { if (e.pointerType === "mouse") { m.x = e.clientX; m.y = e.clientY; } };
+    const lv = () => { m.x = m.y = -9999; };
+    addEventListener("pointermove", mv, { passive: true });
+    document.addEventListener("pointerleave", lv);
+    const setters = st.map((o) => ({ cx: gsap.quickSetter(o.c, "x", "px"), cy: gsap.quickSetter(o.c, "y", "px"), ix: gsap.quickSetter(o.inner, "x", "px"), iy: gsap.quickSetter(o.inner, "y", "px"), ir: gsap.quickSetter(o.inner, "rotation", "deg") }));
+    const lset = lt.map((o) => ({ y: gsap.quickSetter(o.l, "y", "px"), r: gsap.quickSetter(o.l, "rotation", "deg") }));
+    const tick = () => {
+      const t = gsap.ticker.time, interactive = wide.matches;
+      const sc = Math.min(scrollY, innerHeight);
+      st.forEach((o, i) => {
+        const a = t * o.sp + o.ph;
+        // slow ellipse around the avatar + float drift; the chip's own sine on the inner card
+        const k = interactive ? 1 : 0.35; // phones: a calmer drift so the strip stays tidy
+        let tx = Math.cos(a) * o.ax * 1.6 * k, ty = Math.sin(a) * o.ay * 1.3 * k - (interactive ? sc * o.d * 0.3 : 0);
+        if (interactive) {
+          const dx = o.bx + o.x - m.x, dy = o.by - scrollY + o.y - m.y, dist = Math.hypot(dx, dy) || 1;
+          const push = m.x === -9999 ? 0 : Math.max(0, 1 - dist / 240) * 34;
+          tx += (dx / dist) * push + (m.x === -9999 ? 0 : (m.x / innerWidth - 0.5) * o.d * 50);
+          ty += (dy / dist) * push + (m.y === -9999 ? 0 : (m.y / innerHeight - 0.5) * o.d * 34);
+        }
+        o.x += (tx - o.x) * 0.07; o.y += (ty - o.y) * 0.07;
+        setters[i].cx(o.x); setters[i].cy(o.y);
+        setters[i].ix(Math.sin(t * (0.9 + o.sp) + o.ph * 2) * 5);
+        setters[i].iy(Math.cos(t * (0.7 + o.sp) + o.ph) * 7);
+        setters[i].ir(Math.sin(t * 0.6 + o.ph) * o.rot);
+      });
+      lt.forEach((o, i) => {
+        let ty = 0, tr = 0;
+        if (interactive && m.x !== -9999) {
+          const dx = m.x - o.cx, dy = m.y - (o.cy - scrollY), inf = Math.pow(Math.max(0, 1 - Math.hypot(dx, dy) / 280), 2);
+          ty = -inf * 26; tr = (-dx / 280) * inf * 7;
+        }
+        o.y += (ty - o.y) * 0.12; o.r += (tr - o.r) * 0.12;
+        lset[i].y(o.y); lset[i].r(o.r);
+      });
+    };
+    // phones: no per-frame loop, just a few light yoyo tweens on the inner cards
+    if (!wide.matches) {
+      ctx.add(() => { st.forEach((o, i) => gsap.to(o.inner, { y: i % 2 ? -7 : 7, rotation: i % 2 ? 1.5 : -1.5, duration: 2.6 + i * 0.4, ease: "sine.inOut", repeat: -1, yoyo: true })); });
+      return () => { ctx.revert(); removeEventListener("resize", measure); removeEventListener("pointermove", mv); document.removeEventListener("pointerleave", lv); };
+    }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { gsap.ticker.add(tick); } else gsap.ticker.remove(tick); }, { threshold: 0 });
+    io.observe(el);
+    return () => {
+      io.disconnect(); gsap.ticker.remove(tick); ctx.revert();
+      removeEventListener("resize", measure); removeEventListener("pointermove", mv); document.removeEventListener("pointerleave", lv);
+    };
   }, []);
 
   // one button: pause / play / replay (restarts from 0 once the clip has ended)
@@ -177,28 +275,19 @@ export default function Hero() {
         <div className="far"><i className="fr a" /><i className="fr b" /><i className="fr c" /></div>
         <i className="grain" />
       </div>
-      <h1 className="role"><span className="rv-mask"><span>{PROFILE.first.toUpperCase()}<br />{PROFILE.name.split(" ")[1].toUpperCase()}</span></span></h1>
-      <div className="hw" aria-hidden="true"><i className="halo" /></div>
+      <h1 className="role" aria-label={PROFILE.name}>
+        {[FIRST, LAST].map((w) => (
+          <span key={w} className="ln" aria-hidden="true">
+            {w.split("").map((c, i) => <span key={i} className="ch">{c}</span>)}
+          </span>
+        ))}
+      </h1>
+<div className="hw" aria-hidden="true"><i className="halo" /></div>
       <div className="stage">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={`pst${ready ? " off" : ""}`} src="/hero/poster.webp" alt="" aria-hidden="true" width={960} height={720} fetchPriority="high" />
         <canvas ref={cv} className="cut" width={960} height={720} role="img" aria-label={`${PROFILE.name} introducing himself: ${PROFILE.introLine}`} />
-        <video ref={vid} className="vsrc" src="/hero/hero.mp4" muted playsInline preload="none" aria-hidden="true" onVolumeChange={(e) => setMuted(e.currentTarget.muted)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { done.current = true; setEnded(true); setPlaying(false); }} onLoadedMetadata={(e) => { const { videoWidth: w, videoHeight: h } = e.currentTarget; if (w && h) setRatio(`${w / 2} / ${h}`); }} />
-        {muted ? (
-          <button
-            className="snd-hint"
-            aria-pressed="false"
-            onClick={() => { const v = vid.current; if (!v) return; wantSound.current = true; v.muted = false; if (v.paused && !done.current) v.play().catch(() => {}); }}
-            aria-label="Turn intro sound on"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6H2z" fill="currentColor" /><path d="M11.5 5.5a3.5 3.5 0 010 5M13 3.5a6 6 0 010 9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
-            Tap for sound
-          </button>
-        ) : (
-          <button className="snd-mute" aria-pressed="true" aria-label="Intro sound on, press to mute" onClick={() => { if (vid.current) vid.current.muted = true; }}>
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h3l4 3V3L5 6H2z" fill="currentColor" /><path d="M11.5 5.5a3.5 3.5 0 010 5M13 3.5a6 6 0 010 9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
-          </button>
-        )}
+        <video ref={vid} className="vsrc" src="/hero/hero.mp4" muted playsInline preload="none" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { done.current = true; setEnded(true); setPlaying(false); }} onLoadedMetadata={(e) => { const { videoWidth: w, videoHeight: h } = e.currentTarget; if (w && h) setRatio(`${w / 2} / ${h}`); }} />
         <button
           data-sound
           className={`snd${blocked ? " ping" : ""}`}
@@ -214,21 +303,15 @@ export default function Hero() {
       </div>
       <div className="hcs">
         {CHIPS.map((c) => (
-          <div key={c.k} className={`hc ${c.cls}`} data-d={c.d} style={{ ["--b" as string]: `${c.b}s` }}>
-            <span className="ck">{c.k}</span>
-            <b>{c.v}</b>
+          <div key={c.k} className={`hc ${c.cls}`} data-d={c.d} data-alt={c.alt?.join("|")}>
+            <div className="hci">
+              <span className="ck">{c.k}</span>
+              <span className="cv"><b>{c.v}</b></span>
+            </div>
           </div>
         ))}
       </div>
-      <div className="copy">
-        <p className="sub rv" style={{ ["--i" as string]: 1 }}>{PROFILE.role}</p>
-        <p className="lede rv" style={{ ["--i" as string]: 2 }}>{PROFILE.introLine}</p>
-        <div className="cta rv" style={{ ["--i" as string]: 3 }}>
-          <a className="btn btn-primary" href="#work" onClick={(e) => { e.preventDefault(); scrollToTarget("work"); }}>Explore work</a>
-          <a className="btn" href="#contact" onClick={(e) => { e.preventDefault(); scrollToTarget("contact"); }}>Let&apos;s talk</a>
-          <a className="btn btn-ghost" href={PROFILE.resume} download>Résumé</a>
-        </div>
-      </div>
+      <div className="cue" aria-hidden="true"><ChevronDownIcon /></div>
       <style>{`
         .hero{position:relative;min-height:100svh;padding:84px 0 40px;display:flex;flex-direction:column;align-items:center;overflow:hidden;isolation:isolate}
         .bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -245,7 +328,12 @@ export default function Hero() {
         .fr.b{width:104vmin;height:104vmin;right:2%;top:-6%;border-style:dashed;border-color:rgba(10,11,13,.08)}
         .fr.c{width:20vmin;height:20vmin;left:44%;bottom:8%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(150,168,205,.4));border:0;box-shadow:0 30px 60px -30px rgba(10,11,13,.35)}
         .grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-        .role{position:relative;z-index:1;order:1;font-weight:800;font-size:clamp(64px,21vw,120px);letter-spacing:-.03em;line-height:.86;text-align:center;color:var(--ink);padding-inline:var(--gutter)}
+        .role{position:relative;z-index:1;order:1;font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:clamp(76px,25vw,170px);letter-spacing:0;line-height:.92;text-align:center;color:var(--ink);padding-inline:var(--gutter)}
+        .ln{display:block;overflow:hidden;padding:.06em .12em .12em;margin:-.06em -.12em -.12em}
+        .nm .ln{overflow:visible}
+        .ch{font-kerning:none;font-variant-ligatures:none}
+        .ch{display:inline-block;will-change:transform;opacity:0}
+        @media (prefers-reduced-motion:reduce){.ch{opacity:1}}
         .stage{position:relative;z-index:3;order:2;width:min(100%,560px);aspect-ratio:var(--ar);margin-top:-3vw}
         .hw{display:none}
         .halo{position:absolute;left:18%;right:18%;top:2%;bottom:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(150,185,255,.25) 60%,transparent)}
@@ -253,48 +341,51 @@ export default function Hero() {
         .pst.off{opacity:0}
         @keyframes floaty{50%{translate:0 -6px}}
         .vsrc{position:absolute;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+        .cue{position:absolute;z-index:4;left:50%;bottom:14px;translate:-50% 0;color:var(--ink-2);opacity:.7;animation:cue 2.2s ease-in-out infinite;pointer-events:none}
+        @keyframes cue{50%{translate:-50% 8px}}
         .snd{position:absolute;right:10%;bottom:14%;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .5s var(--ease),background .3s;z-index:4}
         .snd:hover{transform:scale(1.08);background:var(--accent)}
-        .snd:focus-visible,.snd-hint:focus-visible{outline-offset:4px}
-        .snd-hint{position:absolute;left:50%;bottom:4%;translate:-50% 0;z-index:4;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(10,11,13,.5);transition:background .3s,transform .4s var(--ease)}
-        .snd-hint:hover,.snd-mute:hover{background:var(--accent)}
-        .snd-mute{position:absolute;right:calc(10% + 56px);bottom:calc(14% + 6px);width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:4;transition:background .3s}
-        .snd-mute:focus-visible{outline-offset:4px}
+        .snd:focus-visible{outline-offset:4px}
         .snd.ping::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--accent);animation:ping 1.8s var(--ease) infinite}
         @keyframes ping{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.7);opacity:0}}
         .hcs{order:3;z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px var(--gutter) 0;margin-top:-6px}
-        .hc{display:grid;gap:1px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 28px -16px rgba(14,24,56,.4)}
-        .hc .ck{font:500 10px/1.2 var(--f-mono),monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-        .hc b{font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--ink)}
+        .hc{opacity:0}
+        .hci{display:grid;gap:1px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 28px -16px rgba(14,24,56,.4);transition:scale .4s var(--ease),box-shadow .4s var(--ease)}
+        .hc:hover .hci{scale:1.07;box-shadow:0 22px 40px -18px rgba(14,24,56,.5)}
+        .cv{display:block;overflow:hidden}
+        .hc .ck{font:500 12px/1.2 var(--f-sans),system-ui,sans-serif;color:var(--mute)}
+        .hc b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
         .hc.hl b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
-        .copy{position:relative;z-index:5;order:4;margin-top:14px;padding-inline:var(--gutter);display:grid;gap:14px;text-align:center;justify-items:center}
-        .sub{font-weight:700;font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em;color:var(--ink)}
-        .lede{color:var(--ink-2);max-width:34ch;font-size:18px}
-        .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
         @media (max-width:899px){
           .aur,.rays,.pst,.cut{animation:none}
+          .cue{position:absolute;z-index:4;left:50%;bottom:14px;translate:-50% 0;color:var(--ink-2);opacity:.7;animation:cue 2.2s ease-in-out infinite;pointer-events:none}
+        @keyframes cue{50%{translate:-50% 8px}}
+        .hm{display:none}
+          .hci{padding:7px 12px}
           .grain{display:none}
         }
         @media (min-width:900px){
           .hero{display:block;padding:0;min-height:max(100svh,720px)}
-          .role{position:absolute;left:var(--gutter);top:max(21svh,120px);font-size:clamp(90px,11.8vw,230px);text-align:left;padding:0}
+          .role{position:absolute;left:var(--gutter);top:max(15svh,112px);font-size:clamp(90px,13.4vw,280px);text-align:left;padding:0}
+        .ln{display:block;overflow:hidden;padding:.06em .12em .12em;margin:-.06em -.12em -.12em}
+        .nm .ln{overflow:visible}
+        .ch{font-kerning:none;font-variant-ligatures:none}
+        .ch{display:inline-block;will-change:transform;opacity:0}
+        @media (prefers-reduced-motion:reduce){.ch{opacity:1}}
           .stage{position:absolute;right:5.5vw;bottom:0;width:auto;height:min(96svh,56vw);max-height:none;margin:0}
           .hw{display:block;position:absolute;z-index:0;right:5.5vw;bottom:0;height:min(96svh,56vw);aspect-ratio:var(--ar);pointer-events:none}
-          .copy{position:absolute;left:var(--gutter);bottom:clamp(36px,7svh,80px);width:min(36vw,420px);text-align:left;justify-items:start;margin:0;padding:0}
-          .cta{justify-content:flex-start}
-          .snd{right:12%;bottom:22%}
-          .snd-mute{right:calc(12% + 56px);bottom:calc(22% + 6px)}
-          .hcs{position:absolute;inset:0;display:block;padding:0;margin:0;pointer-events:none;z-index:auto}
-          .hc{position:absolute;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);animation:bob var(--b,6s) ease-in-out infinite alternate;pointer-events:auto}
+              .snd{right:12%;bottom:22%}
+            .hcs{position:absolute;inset:0;display:block;padding:0;margin:0;pointer-events:none;z-index:auto}
+          .hc{position:absolute;pointer-events:auto}
+          .hci{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
           .hc.c1{right:6vw;top:15svh;z-index:4}
-          .hc.c2{left:33vw;top:11svh;z-index:2}
+          .hc.c2{right:5vw;top:30svh;z-index:4}
           .hc.c3{right:3vw;top:49svh;z-index:4}
-          .hc.c4{left:31vw;top:58svh;z-index:4}
+          .hc.c4{right:3vw;top:62svh;z-index:4}
           .hc.c5{right:22vw;bottom:5svh;z-index:4}
-          .hc b{font-size:15px}
+          .hc b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
         }
-        @keyframes bob{to{translate:0 -10px}}
-        @media (prefers-reduced-motion:reduce){.aur,.rays,.hc,.pst,.cut{animation:none!important}}
+        @media (prefers-reduced-motion:reduce){.aur,.rays,.pst,.cut{animation:none!important}.hc{opacity:1}.cue{animation:none!important}}
       `}</style>
     </section>
   );

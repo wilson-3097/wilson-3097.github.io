@@ -2,9 +2,7 @@ export default function SectionHead({ label, children }: { n?: string; label: st
   return (
     <header>
       <p className="sr-only">{label}</p>
-      <h2 className="h2">
-        <span className="rv-mask"><span>{children}</span></span>
-      </h2>
+      <h2 className="h2">{children}</h2>
     </header>
   );
 }

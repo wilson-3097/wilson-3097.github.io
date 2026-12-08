@@ -3,18 +3,9 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { PROFILE } from "@/lib/data";
 
-const inter = localFont({
-  src: "../fonts/InterTight-Variable.woff2",
-  weight: "100 900",
-  variable: "--f-inter",
-  display: "swap",
-});
-const mono = localFont({
-  src: "../fonts/JetBrainsMono-Variable.woff2",
-  weight: "100 800",
-  variable: "--f-mono",
-  display: "swap",
-});
+const sans = localFont({ src: "../fonts/Geist-Variable.woff2", weight: "100 900", variable: "--f-sans", display: "swap" });
+const mono = localFont({ src: "../fonts/GeistMono-Variable.woff2", weight: "100 900", variable: "--f-mono", display: "swap" });
+const display = localFont({ src: "../fonts/Calistoga.woff2", weight: "400", variable: "--f-display", display: "swap" });
 
 const title = `${PROFILE.name}, ${PROFILE.role}`;
 const description = PROFILE.introLine + " " + PROFILE.location + ".";
@@ -28,14 +19,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
 };
-export const viewport: Viewport = { themeColor: "#edeff3", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#edeff3", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable}`}>
       <body>
         <noscript>
-          <style>{".rv,.rv-mask>span,.path>li{opacity:1!important;transform:none!important}"}</style>
+          <style>{".rv,.rv-mask>span,.path>li,.hc,.ch{opacity:1!important;transform:none!important}"}</style>
         </noscript>
         <script
           type="application/ld+json"

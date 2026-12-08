@@ -8,6 +8,8 @@ import Achievements from "./sections/Achievements";
 import Contact from "./sections/Contact";
 import Backdrop from "./ui/Backdrop";
 import RevealObserver from "./ui/RevealObserver";
+import TextFx from "./ui/TextFx";
+import BackToTop from "./ui/BackToTop";
 import { ScrollProvider } from "@/lib/scroll";
 
 export default function App() {
@@ -15,8 +17,10 @@ export default function App() {
     <>
       <ScrollProvider />
       <RevealObserver />
+      <TextFx />
       <Backdrop />
       <Navigation />
+      <BackToTop />
       <main>
         <Hero />
         <About />
