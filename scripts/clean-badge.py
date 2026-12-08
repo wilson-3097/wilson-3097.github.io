@@ -9,7 +9,7 @@ import glob, os, sys
 from multiprocessing import Pool
 import cv2, numpy as np
 
-X0, X1, Y0, Y1 = 660, 800, 395, 500  # search window: the badge breathes a few px
+X0, X1, Y0, Y1 = 690, 800, 520, 620  # search window: the badge breathes a few px
 
 def clean(args):
     src, dst = args

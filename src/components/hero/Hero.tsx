@@ -375,8 +375,8 @@ export default function Hero() {
         .ch{font-kerning:none;font-variant-ligatures:none}
         .ch{display:inline-block;will-change:transform;opacity:0}
         @media (prefers-reduced-motion:reduce){.ch{opacity:1}}
-          .stage{position:absolute;right:5.5vw;bottom:0;width:auto;height:min(96svh,56vw);max-height:none;margin:0}
-          .hw{display:block;position:absolute;z-index:0;right:5.5vw;bottom:0;height:min(96svh,56vw);aspect-ratio:var(--ar);pointer-events:none}
+          .stage{position:absolute;right:5.5vw;bottom:0;width:auto;height:min(90svh,52vw);max-height:none;margin:0}
+          .hw{display:block;position:absolute;z-index:0;right:5.5vw;bottom:0;height:min(90svh,52vw);aspect-ratio:var(--ar);pointer-events:none}
               .snd{right:12%;bottom:22%}
             .hcs{position:absolute;inset:0;display:block;padding:0;margin:0;pointer-events:none;z-index:auto}
           .hc{position:absolute;pointer-events:auto}
