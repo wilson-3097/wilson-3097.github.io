@@ -161,7 +161,7 @@ export const PROJECTS: Project[] = [
     id: "assistant",
     short: "Assistant",
     index: "04",
-    title: "Connected assistant",
+    title: "One AI assistant across products",
     kicker: "Toddle · In progress",
     description:
       "Building a centralised AI assistant that connects agents across product modules to carry out related tasks end to end, across Curriculum Design Assistant, Curriculum Insights, Curriculum Publishing and Student Plans.",
@@ -222,7 +222,7 @@ export const TIMELINE: Stop[] = [
         title: "Back End Developer (internship)",
         place: "Hashtaglearn · Bengaluru",
         when: "Aug – Oct 2020",
-        bullets: ["First backend developer at the startup.", "Set up the Django REST backend from scratch."],
+        bullets: ["First backend developer at the startup.", "Set up the Django REST backend from scratch.", "Built login and signup on AWS Cognito.", "Built the classroom feature and shipped the first version of the app."],
       },
     ],
     kind: "work",
@@ -232,7 +232,7 @@ export const TIMELINE: Stop[] = [
     year: "2021",
     title: "SDE Intern",
     place: "Toddle - Your Teaching Partner · Bengaluru",
-    bullets: ["Built the MYP projects backend: APIs and the scheduling engine."],
+    bullets: ["Built the MYP projects backend: APIs and the scheduling engine.", "Managed Sentry issues for the team.", "Ran data porting and smaller-scale migrations."],
     kind: "work",
   },
   {

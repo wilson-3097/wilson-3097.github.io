@@ -45,7 +45,6 @@ for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1050, 800], [1280, 8
     ok(h2 > 60 || h2 === 999, T + `${id} heading not under nav (top=${Math.round(h2)})`);
   }
   // résumé in the nav, floating back-to-top, footer icons + copy
-  ok(!!(await p.$('.pill a.rs[download][href$=".pdf"][aria-label="Download résumé (PDF)"]')) && !!(await p.$('#menu-overlay a[download][aria-label="Download résumé (PDF)"]')), T + "nav has résumé download");
   await p.evaluate(() => scrollTo(0, 1200)); await p.waitForTimeout(1200);
   ok(await p.isVisible('button[aria-label="Back to top"]'), T + "back-to-top visible after scroll");
   await p.evaluate(() => document.querySelector('button[aria-label="Back to top"]').click()); await p.waitForTimeout(2200);

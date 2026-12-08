@@ -101,6 +101,10 @@ def main():
         "-c:v", "libx264", "-crf", 17, "-preset", "slow", "-c:a", "aac", "-b:a", "96k", "-shortest",
         "-movflags", "+faststart", os.path.join(out, "hero/hero.mp4"))
 
+    # phones: half-size copy of the same clip (decode + texture upload cost a quarter of the pixels)
+    run("-i", os.path.join(out, "hero/hero.mp4"), "-vf", f"scale={W * 4 // 3}:{H * 2 // 3}:flags=lanczos", "-c:v", "libx264", "-crf", 24, "-preset", "slow",
+        "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", os.path.join(out, "hero/hero-m.mp4"))
+
     def cutout(t):
         i = min(int(t * fps), n - 1)
         c = np.clip(prem[i] / np.maximum(al[i], 0.02)[..., None], 0, 255).astype(np.uint8)

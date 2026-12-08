@@ -117,10 +117,10 @@ export default function Skills() {
         .t1 .lg{width:64px;height:64px;background:#fff;box-shadow:0 8px 20px -10px var(--glow,#5b6b8c)}
         .t1 .nm{font-size:20px;letter-spacing:0}
         @media (prefers-reduced-motion:reduce){.t1 .tile{animation:none}.tile::after{display:none}}
-        .chipgroups{display:grid;gap:14px}
-        .cg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+        .chipgroups{display:grid;gap:14px;padding-top:6px}
+        .cg{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:8px 20px}@media (min-width:700px){.cg{grid-template-columns:120px minmax(0,1fr)}}
         .cg ul{display:flex;flex-wrap:wrap;gap:8px}
-        .gl{font:500 14px var(--f-sans),system-ui,sans-serif;color:var(--mute);min-width:96px;}
+        .gl{font:500 14px var(--f-sans),system-ui,sans-serif;color:var(--mute);margin:0}
         .chip{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line);background:transparent;transition:background .3s var(--ease),color .3s var(--ease)}
         .chip:hover{background:color-mix(in srgb,#5b6b8c 14%,#fff);box-shadow:inset 0 0 0 1px #5b6b8c}
         .insp{position:sticky;bottom:12px;z-index:5;display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -28px rgba(13,13,13,.28)}

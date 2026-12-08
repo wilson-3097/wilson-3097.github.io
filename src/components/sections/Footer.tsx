@@ -9,8 +9,8 @@ import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon, ResumeIcon } from "../ui
 const THOUGHT = "The best way to predict the future is to invent it.";
 const CMDS = [
   { cmd: "open email", href: PROFILE.emailHref, out: PROFILE.email },
-  { cmd: "open linkedin", href: PROFILE.linkedin, out: PROFILE.linkedinLabel, ext: true },
-  { cmd: "open github", href: PROFILE.github, out: PROFILE.githubLabel, ext: true },
+  { cmd: "open linkedin", href: PROFILE.linkedin, out: "in/wilson3097", ext: true },
+  { cmd: "open github", href: PROFILE.github, out: "wilson-3097", ext: true },
   { cmd: "open resume", href: PROFILE.resume, out: "Wilson-Patro-Resume.pdf", dl: true },
 ];
 const PROMPT = "wilson@bengaluru ~ $";
@@ -140,8 +140,6 @@ export default function Footer() {
       <div className="wrap ft">
         <p className="ft-c">© {new Date().getFullYear()} {PROFILE.name}. Built with Next.js, GSAP and Lenis.</p>
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="f-peek" src="/portrait-bust.webp" alt="" aria-hidden="true" width={480} height={600} loading="lazy" />
       <style>{`
         .sitefoot{position:relative;overflow:hidden;border-top:1px solid var(--line);padding-top:clamp(64px,10vh,110px);font-size:15px;background:linear-gradient(180deg,transparent,rgba(190,205,235,.28));transition:background 1.2s}
         .sitefoot.night{background:linear-gradient(180deg,transparent,rgba(120,140,185,.38))}
@@ -165,18 +163,15 @@ export default function Footer() {
         .f-term .f-tl:focus-visible{outline-offset:2px}
         .f-cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.18em;background:#cfd9ea;animation:f-blink 1.05s steps(1) infinite}
         @keyframes f-blink{50%{opacity:0}}
-        .f-fq{margin-top:clamp(56px,9vh,96px)}
-        .ft-thought{font-family:var(--f-display),Georgia,serif;font-weight:400;max-width:22ch;font-size:clamp(24px,3.3vw,46px);letter-spacing:-.01em;line-height:1.1;margin-bottom:12px}
+        .f-fq{margin-top:clamp(56px,9vh,96px);text-align:center;border-top:1px dashed var(--line);padding-top:clamp(40px,7vh,72px)}
+        .ft-thought{font-family:var(--f-display),Georgia,serif;font-weight:400;max-width:26ch;margin-inline:auto;text-wrap:balance;font-size:clamp(26px,3.6vw,52px);letter-spacing:-.01em;line-height:1.1;margin-bottom:12px}
         .ft-by{color:var(--mute);font-weight:500;font-size:14px;margin-bottom:44px}
-        .ft{display:grid;gap:14px;padding-bottom:26px}
+        .ft{display:grid;gap:14px;padding-bottom:26px;text-align:center;justify-items:center}
         .sitefoot .f-term a{position:relative;width:fit-content}
         .ft-c{color:var(--mute);font-size:14px}
-        .f-peek{position:absolute;z-index:1;right:var(--gutter);bottom:0;width:clamp(130px,34vw,170px);height:auto;pointer-events:none;transform-origin:50% 100%;transform:translateY(6%)}
-        @media (max-width:899px){.ft-c{max-width:calc(100% - 150px)}}
         @media (min-width:900px){
           .f-fgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
           .f-term{justify-self:end}
-          .f-peek{width:clamp(240px,24vw,360px);right:max(var(--gutter),6vw);transform:none}
         }
         @media (prefers-reduced-motion:reduce){.f-cur{animation:none}}
       `}</style>

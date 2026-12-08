@@ -64,7 +64,6 @@ for (const r of RUNS) {
     await p.evaluate(() => scrollTo(0, 1200)); await p.waitForTimeout(900);
     await p.tap(".menu-btn"); await p.waitForTimeout(900); await shot("menu");
     ok(await p.getAttribute(".menu-btn", "aria-expanded") === "true", T + "menu opens on tap");
-    ok(!!(await p.$('#menu-overlay a[download][aria-label="Download résumé (PDF)"]')), T + "menu has résumé download");
     await p.tap('#menu-overlay a[href="#work"]'); await p.waitForTimeout(2000);
     ok(await p.evaluate(() => Math.abs(document.getElementById("work").getBoundingClientRect().top) < 140), T + "menu link scrolls to Work");
   }

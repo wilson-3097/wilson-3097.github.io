@@ -37,6 +37,8 @@ export default function Hero() {
     const reduce = prefersReducedMotion();
     if (reduce) wantSound.current = false;
     const start = async () => {
+      // phones get the half-size clip (same layout, a quarter of the pixels to decode and upload)
+      v.src = matchMedia("(max-width:899px)").matches ? "/hero/hero-m.mp4" : "/hero/hero.mp4";
       v.muted = reduce;
       try {
         await v.play();
@@ -287,7 +289,7 @@ export default function Hero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={`pst${ready ? " off" : ""}`} src="/hero/poster.webp" alt="" aria-hidden="true" width={960} height={720} fetchPriority="high" />
         <canvas ref={cv} className="cut" width={960} height={720} role="img" aria-label={`${PROFILE.name} introducing himself: ${PROFILE.introLine}`} />
-        <video ref={vid} className="vsrc" src="/hero/hero.mp4" muted playsInline preload="none" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { done.current = true; setEnded(true); setPlaying(false); }} onLoadedMetadata={(e) => { const { videoWidth: w, videoHeight: h } = e.currentTarget; if (w && h) setRatio(`${w / 2} / ${h}`); }} />
+        <video ref={vid} className="vsrc" muted playsInline preload="none" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { done.current = true; setEnded(true); setPlaying(false); }} onLoadedMetadata={(e) => { const { videoWidth: w, videoHeight: h } = e.currentTarget; if (w && h) setRatio(`${w / 2} / ${h}`); }} />
         <button
           data-sound
           className={`snd${blocked ? " ping" : ""}`}
@@ -356,6 +358,7 @@ export default function Hero() {
         .hc .ck{font:500 12px/1.2 var(--f-sans),system-ui,sans-serif;color:var(--mute)}
         .hc b{display:block;font-weight:600;font-size:14px;color:var(--ink)}
         .hc.hl b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+        @media (max-width:899px) and (max-height:520px){.role{font-size:clamp(44px,26vh,100px)}.stage{width:min(60%,340px)}}
         @media (max-width:899px){
           .aur,.rays,.pst,.cut{animation:none}
           .cue{position:absolute;z-index:4;left:50%;bottom:14px;translate:-50% 0;color:var(--ink-2);opacity:.7;animation:cue 2.2s ease-in-out infinite;pointer-events:none}

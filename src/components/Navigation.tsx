@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NAV, PROFILE } from "@/lib/data";
 import { lockScroll, scrollToTarget } from "@/lib/scroll";
-import { ResumeIcon } from "./ui/Icons";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -94,7 +93,6 @@ export default function Navigation() {
               </li>
             ))}
           </ul>
-          <a className="rs" href={PROFILE.resume} download aria-label="Download résumé (PDF)"><ResumeIcon /><span>Résumé</span></a>
         </nav>
         <button className="menu-btn" aria-expanded={open} aria-controls="menu-overlay" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
@@ -110,9 +108,6 @@ export default function Navigation() {
               </a>
             </li>
           ))}
-          <li style={{ ["--i" as string]: NAV.length }}>
-            <a href={PROFILE.resume} download aria-label="Download résumé (PDF)" onClick={() => setOpen(false)}><ResumeIcon /> Résumé</a>
-          </li>
         </ol>
       </div>
       <style>{`
@@ -130,15 +125,15 @@ export default function Navigation() {
         .brand-name{transition:opacity .4s var(--ease),transform .4s var(--ease)}
         .is-scrolled .brand-name{opacity:0;transform:translateX(-8px);pointer-events:none}
         .pill{display:none;border-radius:999px;padding:5px;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
-        .pill,.is-scrolled .pill{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line),0 10px 30px rgba(13,13,13,.06)}
+        .pill,.is-scrolled .pill{background:linear-gradient(135deg,rgba(170,215,200,.22),rgba(190,205,240,.16));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 10px 30px rgba(40,70,90,.07)}
         .pill ul{position:relative;display:flex;gap:2px}
-        .pill a{position:relative;z-index:1;display:block;padding:9px 16px;font-size:14px;font-weight:500;border-radius:999px;transition:color .3s var(--ease)}
-        .pill a.on{color:#fff}
-        .pill a:not(.on):hover{background:rgba(13,13,13,.06)}
+        .pill a{position:relative;z-index:1;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7);display:block;padding:9px 16px;font-size:14px;font-weight:500;border-radius:999px;transition:color .3s var(--ease)}
+        .pill a.on{color:#fff;text-shadow:none}
+        .pill a:not(.on):hover{background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
         .pill a.rs{display:inline-flex;align-items:center;gap:7px;margin-left:2px;background:var(--ink);color:#fff;padding:9px 16px 9px 13px}
         .pill a.rs:not(.on):hover{background:var(--accent)}
         .ind{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:var(--ink);transition:transform .6s var(--ease),width .6s var(--ease),opacity .3s;opacity:0}
-        .menu-btn{height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line);position:relative;z-index:70}
+        .menu-btn{height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(110,130,185,.10));-webkit-backdrop-filter:blur(34px) saturate(2.2);backdrop-filter:blur(34px) saturate(2.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(13,13,13,.1);position:relative;z-index:70}
         .overlay{position:fixed;inset:0;z-index:65;background:var(--paper);clip-path:circle(0% at calc(100% - 50px) 36px);transition:clip-path .8s var(--ease);display:flex;align-items:center;padding:0 var(--gutter)}
         .overlay.is-open{clip-path:circle(150% at calc(100% - 50px) 36px)}
         .overlay ol{display:grid;gap:4px}
