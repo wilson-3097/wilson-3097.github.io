@@ -161,12 +161,26 @@ function Lanyard() {
   );
 }
 
-const METRICS = [
-  { to: 6, suffix: "", label: "Years building backend and AI products" },
-  { to: 4, suffix: "", label: "Products led end to end" },
-  { to: 12, suffix: "", label: "Backend modules, led as one team" },
-  { to: 90, suffix: "%", label: "Less teacher planning effort with the AI planner" },
+const CHAPTERS = [
+  { n: "I", k: "The problem", h: "Planning took hours.", p: "Teachers lost evenings turning one idea into a multi-week plan." },
+  { n: "II", k: "What I own", h: "Four products, end to end.", p: "Problem framing, architecture, delivery and outcomes. One backend across 12 modules, and the PostgreSQL layer underneath.", chips: ["Curriculum Design Assistant", "Curriculum Insights", "Curriculum Publishing", "Student Plans"] },
+  { n: "III", k: "Time given back", h: "", p: "less planning effort across thousands of schools. Hours returned for teaching and creativity.", big: 90 },
+] as const;
+
+const COUNTS = [
+  { to: 4, label: "products owned" },
+  { to: 12, label: "backend modules" },
+  { to: 6, label: "years building" },
 ];
+
+// 3D tilt on the inner wrapper (the outer one is driven by GSAP scroll)
+const tilt = (e: React.PointerEvent<HTMLElement>) => {
+  if (e.pointerType !== "mouse") return;
+  const el = e.currentTarget, r = el.getBoundingClientRect();
+  const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+  el.style.transform = `perspective(800px) rotateX(${(-ny * 9).toFixed(2)}deg) rotateY(${(nx * 11).toFixed(2)}deg) translateZ(10px)`;
+};
+const untilt = (e: React.PointerEvent<HTMLElement>) => { e.currentTarget.style.transform = ""; };
 
 // pointer-following light on a fact card (CSS vars only)
 const spot = (e: React.PointerEvent<HTMLElement>) => {
@@ -185,13 +199,15 @@ export default function About() {
     if (prefersReducedMotion()) { el.querySelectorAll<HTMLElement>(".mx-n").forEach((n) => (n.textContent = n.dataset.to ?? "")); return; }
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.fromTo(".w", { color: "#5f6672" }, { color: "#0a0b0d", stagger: 0.04, ease: "none", scrollTrigger: { trigger: ".split", start: "top 82%", end: "bottom 48%", scrub: true } });
+      const wide = matchMedia("(min-width:1000px)").matches;
+      gsap.fromTo(".chap", { opacity: 0, rotateY: wide ? -38 : 0, rotateX: wide ? 0 : 30, x: wide ? -90 : 0, y: wide ? 30 : 50, z: -220 }, { opacity: 1, rotateY: 0, rotateX: 0, x: 0, y: 0, z: 0, stagger: 0.18, ease: "none", scrollTrigger: { trigger: ".chaps", start: "top 88%", end: "top 35%", scrub: true } });
+      gsap.fromTo(".chline", { scaleY: 0 }, { scaleY: 1, ease: "none", transformOrigin: "50% 0", scrollTrigger: { trigger: ".chaps", start: "top 75%", end: "bottom 60%", scrub: true } });
+      gsap.fromTo(".cnt", { opacity: 0, rotateY: wide ? 38 : 0, rotateX: wide ? 0 : 30, x: wide ? 90 : 0, z: -220 }, { opacity: 1, rotateY: 0, rotateX: 0, x: 0, z: 0, stagger: 0.12, ease: "none", scrollTrigger: { trigger: ".cnts", start: "top 90%", end: "top 40%", scrub: true } });
       gsap.fromTo(".fact", { opacity: 0, rotateX: 50, y: 60, z: -200 }, { opacity: 1, rotateX: 0, y: 0, z: 0, stagger: 0.12, ease: "none", scrollTrigger: { trigger: ".facts", start: "top 90%", end: "top 40%", scrub: true } });
       el.querySelectorAll<HTMLElement>(".mx-n").forEach((n) => {
         const to = Number(n.dataset.to), o = { v: 0 };
         gsap.to(o, { v: to, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: n, start: "top 90%", once: true }, onUpdate: () => (n.textContent = String(Math.round(o.v))) });
       });
-      gsap.fromTo(".mx li", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".mx", start: "top 95%", end: "top 60%", scrub: true } });
     }, el);
     return () => ctx.revert();
   }, []);
@@ -202,14 +218,24 @@ export default function About() {
         <SectionHead n="01" label="About">
           <span id="about-h">Hours of planning, <em>down to minutes.</em></span>
         </SectionHead>
-        <p className="lead">I built the AI that cut teacher planning effort by 90% across thousands of schools.</p>
+        <p className="lead">Hi, I&apos;m {PROFILE.first}. I own products end to end, so people get their time back.</p>
         <div className="grid">
           <div className="left">
-            <h3 className="hi">Hi, I&apos;m {PROFILE.first}.</h3>
-            <p className="split">
-              {PROFILE.resumeSummary.split(" ").map((w, i) => <span key={i} className="w">{w} </span>)}
-            </p>
-            <p className="extra">{PROFILE.aboutExtra}</p>
+            <div className="chaps">
+              <span className="chline" aria-hidden="true" />
+              {CHAPTERS.map((c) => (
+                <div key={c.n} className="chap">
+                  <div className="ci" onPointerMove={tilt} onPointerLeave={untilt}>
+                    <span className="mono-k">{c.n} · {c.k}</span>
+                    {"big" in c ? (
+                      <p className="bigp"><span className="mx-v"><span className="mx-n" data-to={c.big}>{c.big}</span>%</span></p>
+                    ) : <h3>{c.h}</h3>}
+                    <p>{c.p}</p>
+                    {"chips" in c && <ul className="chips">{c.chips.map((x) => <li key={x}>{x}</li>)}</ul>}
+                  </div>
+                </div>
+              ))}
+            </div>
             <div className="btns">
               <a className="btn btn-primary" href={PROFILE.resume} download>Résumé</a>
               <a className="btn" href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -218,6 +244,11 @@ export default function About() {
           </div>
           <Lanyard />
           <aside className="right" aria-label="Quick facts">
+            <ul className="cnts" aria-label="At a glance">
+              {COUNTS.map((c) => (
+                <li key={c.label} className="cnt"><div className="ci" onPointerMove={tilt} onPointerLeave={untilt}><span className="cn mx-v"><span className="mx-n" data-to={c.to}>{c.to}</span></span><span className="mx-l">{c.label}</span></div></li>
+              ))}
+            </ul>
             <h3 className="tag">Quick facts</h3>
             <dl className="facts">
               <div className="fact" onPointerMove={spot}><dt>Location</dt><dd>{PROFILE.location}</dd></div>
@@ -228,24 +259,36 @@ export default function About() {
             <blockquote>{PROFILE.quote}</blockquote>
           </aside>
         </div>
-        <ul className="mx">
-          {METRICS.map((m) => (
-            <li key={m.label}>
-              <span className="mx-v"><span className="mx-n" data-to={m.to}>{m.to}</span>{m.suffix}</span>
-              <span className="mx-l">{m.label}</span>
-            </li>
-          ))}
-        </ul>
+
       </div>
       <style>{`
         .about{overflow:clip}
-        .lead{margin-top:20px;max-width:34ch;font-size:clamp(19px,1.8vw,24px);line-height:1.4;color:var(--ink-2)}
+        .lead{margin-top:20px;max-width:44ch;font-size:clamp(19px,1.8vw,24px);line-height:1.4;color:var(--ink-2)}
         .about .grid{display:grid;gap:48px;margin-top:56px;grid-template-columns:minmax(0,1fr)}
         .about .left{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
         .hi{font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,40px);letter-spacing:0;line-height:1.05}
         .about .left p{color:var(--ink-2)}
-        .about .split{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--ink)}
-        .about .extra{color:var(--mute)!important}
+        .chaps{position:relative;display:grid;gap:12px;perspective:1000px;width:100%;padding-left:22px}
+        .chline{position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--ink);transform-origin:50% 0;border-radius:2px}
+        .chap{transform-style:preserve-3d;will-change:transform,opacity}
+        .chap .ci,.cnt .ci{transition:transform .35s var(--ease),box-shadow .3s;will-change:transform}
+        .chap .ci{position:relative;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px var(--line),0 18px 36px -26px rgba(10,11,13,.35)}
+        .chap .ci:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 26px 44px -22px rgba(10,11,13,.45)}
+        .chap .ci::before{content:"";position:absolute;left:-23px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px var(--ink)}
+        .mono-k{font:500 12px var(--f-mono),monospace;color:var(--mute);letter-spacing:.04em}
+        .chap h3{font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:clamp(22px,2vw,26px);line-height:1.1;margin:6px 0 6px}
+        .chap p{font-size:15px;color:var(--ink-2);margin:0}
+        .chap .bigp{margin:6px 0 4px}
+        .chap .bigp .mx-v{font-size:clamp(48px,5vw,68px);color:var(--accent,#ff6a2b)}
+        .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+        .chips li{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+        .cnts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:900px}
+        .cnt{transform-style:preserve-3d;will-change:transform,opacity}
+        .cnt .ci{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
+        .cnt .ci:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 18px 30px -20px rgba(10,11,13,.4)}
+        .cnt .cn{font-size:clamp(34px,3.4vw,46px)}
+        .cnt .mx-l{margin-top:4px;font-size:12.5px;max-width:none}
+        @media (prefers-reduced-motion:reduce){.chap .ci,.cnt .ci{transition:none}}
         .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
         .right{display:flex;flex-direction:column;gap:16px;perspective:900px}
         .facts{margin:0;display:grid;gap:10px;transform-style:preserve-3d}
@@ -257,11 +300,9 @@ export default function About() {
         .right dd{position:relative;margin:0;font-weight:600;overflow-wrap:anywhere}
         .u{text-decoration:underline;text-underline-offset:3px}
         blockquote{margin:6px 0 0;font-weight:700;font-size:22px;letter-spacing:0;line-height:1.15;color:var(--ink)}
-        .mx{display:grid;gap:12px;margin-top:64px;grid-template-columns:repeat(2,minmax(0,1fr))}
-        .mx li{padding:22px 4px 0;border-top:1.5px solid var(--ink)}
-        .mx-v{font-family:var(--f-display),Georgia,serif;font-weight:400;display:block;font-size:clamp(48px,6vw,92px);letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
+                .mx-v{font-family:var(--f-display),Georgia,serif;font-weight:400;display:block;font-size:clamp(48px,6vw,92px);letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
         .mx-l{display:block;margin-top:10px;max-width:22ch;font-size:14px;color:var(--ink-2)}
-        @media (min-width:1000px){.about .grid{grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:48px;align-items:stretch}.mx{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
+        @media (min-width:1000px){.about .grid{grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:48px;align-items:stretch}}
       `}</style>
     </section>
   );

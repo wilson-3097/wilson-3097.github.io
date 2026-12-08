@@ -20,7 +20,7 @@ export default function Experience() {
     <section id="experience" className="sec exp" aria-labelledby="exp-h">
       <div className="wrap">
         <SectionHead n="04" label="Experience & education">
-          <span id="exp-h">Experience <em>so far.</em></span>
+          <span id="exp-h">The story <em>so far.</em></span>
         </SectionHead>
         <ol className="path" ref={list}>
           <span className="spine" aria-hidden="true"><span ref={fill} /></span>

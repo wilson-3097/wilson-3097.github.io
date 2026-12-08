@@ -96,7 +96,7 @@ export default function Work() {
     <section id="work" className="sec work" aria-labelledby="work-h">
       <div className="wrap">
         <SectionHead n="03" label="Selected work">
-          <span id="work-h">Selected <em>work.</em></span>
+          <span id="work-h">Time <em>given back.</em></span>
         </SectionHead>
       </div>
       <div className="wrap">

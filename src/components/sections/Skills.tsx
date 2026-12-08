@@ -26,7 +26,7 @@ export default function Skills() {
     <section id="skills" className="sec skills" aria-labelledby="skills-h">
       <div className="wrap">
         <SectionHead n="02" label="Skills">
-          <span id="skills-h">What I <em>work with.</em></span>
+          <span id="skills-h">What I <em>build with.</em></span>
         </SectionHead>
         <div className="layout">
           <div className="tiers">

@@ -18,10 +18,10 @@ export const PROFILE = {
   handle: "wilson3097",
   resume: "/Wilson-Patro-Resume.pdf",
   resumeSummary:
-    "Lead Software Engineer with 6 years of experience building backend and AI products from scratch. Lead four products end to end, built an AI planning tool used by thousands of schools, and now connect agents across product modules into one assistant. 2nd place, Click-a-thon India 2026.",
+    "Solution Architect and Backend Lead with 6 years of experience designing scalable systems and building impactful products. Owning 4 products end to end and leading the backend across 12 modules at Toddle, with a focus on backend architecture, AI-driven solutions, and product engineering. Built an AI planning tool that reduced teacher planning effort by 90% across thousands of schools. 2nd place, Click-a-thon India 2026.",
   aboutExtra:
-    "Own the PostgreSQL data layer, including schema design and zero-downtime migrations.",
-  quote: "Backend and AI products, built from scratch and led end to end.",
+    "I own the PostgreSQL data layer: schema design and zero-downtime migrations, so products keep evolving while people keep using them.",
+  quote: "Systems that give people their time back for the work only they can do.",
   introLine: "Backend and AI products, built from scratch.",
 } as const;
 
@@ -60,18 +60,12 @@ export const SKILLS: Skill[] = [
   { tier: 1, group: "Backend", name: "System design", logo: "blocks", detail: "Architected platform revamps: translation for 10+ languages, a class planner redesign and a flexible course structure system." },
   { tier: 2, group: "AI", name: "Claude, Gemini and OpenAI APIs", logo: "claude", detail: "Claude and Gemini APIs power Clickwright; the OpenAI API is also in my stack." },
   { tier: 2, group: "AI", name: "Langfuse", logo: "trace", detail: "Traced every LLM call in Clickwright." },
-  { tier: 2, group: "AI", name: "RAG", logo: "rag", detail: "Retrieval-augmented generation, part of my AI toolkit." },
   { tier: 2, group: "AI", name: "Evals", logo: "eval", detail: "Built automatic eval-set harvesting and a recall and precision scorer for the Harness." },
-  { tier: 2, group: "Backend", name: "GraphQL", logo: "graphql", detail: "API layer in my backend stack." },
-  { tier: 2, group: "Data", name: "Redis", logo: "redis", detail: "Data store in my everyday toolkit." },
   { tier: 2, group: "Data", name: "ClickHouse", logo: "clickhouse", detail: "Clickwright turns a feature spec into live ClickHouse tables." },
   { tier: 2, group: "Cloud", name: "Docker", logo: "docker", detail: "Containers in my everyday toolkit." },
   { tier: 2, group: "Cloud", name: "AWS", logo: "amazonwebservices", detail: "AWS S3 and Lambda." },
-  ...(["Python", "JavaScript", "SQL", "C++", "Express", "Django", "REST"] as const).map((name) => ({ tier: 3 as const, group: "Backend" as const, name })),
-  { tier: 3, group: "Data", name: "MySQL" },
-  { tier: 3, group: "Cloud", name: "GitHub Actions" },
-  { tier: 3, group: "Cloud", name: "CI/CD" },
-  ...(["Team leadership", "Sprint planning", "Technical roadmaps", "Cross-functional collaboration"] as const).map((name) => ({ tier: 3 as const, group: "Leadership" as const, name })),
+  ...(["Python", "SQL", "REST and GraphQL", "CI/CD"] as const).map((name) => ({ tier: 3 as const, group: "Backend" as const, name })),
+  ...(["Team leadership", "Technical roadmaps"] as const).map((name) => ({ tier: 3 as const, group: "Leadership" as const, name })),
 ];
 
 export type Project = {
@@ -98,12 +92,12 @@ export const PROJECTS: Project[] = [
     title: "Curriculum Design Assistant",
     kicker: "Toddle · AI unit planning tool",
     description:
-      "Designed and built as the sole engineer: an AI unit planning tool that generates multi-week curriculum flows in minutes instead of hours, reducing teacher planning effort by 90% across thousands of schools.",
+      "Planning a unit used to take a teacher hours. I designed and built, as the sole engineer, an AI unit planning tool that generates multi-week curriculum flows in minutes, cutting planning effort by 90% across thousands of schools. The hours saved go back into teaching and creativity.",
     features: [
-      "Multi-week curriculum flows in minutes",
-      "90% less teacher planning effort",
-      "Used across thousands of schools",
-      "Built as the sole engineer",
+      "Hours of planning down to minutes",
+      "90% less planning effort",
+      "Thousands of schools",
+      "Sole engineer, end to end",
     ],
     tech: [],
     ui: "flow",
@@ -114,9 +108,9 @@ export const PROJECTS: Project[] = [
     short: "Harness",
     index: "02",
     title: "Claude Agentic Harness",
-    kicker: "Open source",
+    kicker: "Open source · Engineering time",
     description:
-      "Built a system of 10 Claude Code agents that runs a full code-review loop from one command, routes each task to the right agent and model, and sizes token spend by risk. Added per-repo lessons, automatic eval-set harvesting and a recall and precision scorer, with tests covering the installer, budget governor and scorer.",
+      "Code review eats engineering hours. I built a system of 10 Claude Code agents that runs a full review loop from one command, routes each task to the right agent and model, and spends tokens in proportion to risk, so engineers spend their time on design. It keeps per-repo lessons, harvests eval sets automatically and scores itself on recall and precision, with tests covering the installer, budget governor and scorer.",
     features: [
       "10 Claude Code agents in agents/, each role in its own file",
       "Read-only reviewers, enforced through disallowedTools",
@@ -140,12 +134,12 @@ export const PROJECTS: Project[] = [
     short: "Clickwright",
     index: "03",
     title: "Clickwright",
-    kicker: "2nd place, Click-a-thon India 2026 · Team of three",
+    kicker: "Agentic analytics · 2nd place, Click-a-thon India 2026",
     description:
-      "Built the backend of a three-agent system that turns a feature spec into live ClickHouse tables and cited product insights, with human approval before irreversible changes. Designed a seven-layer correctness stack (SQL guard, citation check, Wilson confidence intervals, execution-backed verification) and traced every LLM call in Langfuse.",
+      "Agentic analytics from product specs. Going from a feature idea to trustworthy insight usually means hand-building tables and queries. With a team of three I built the backend of Clickwright, a three-agent system that turns a product spec into live ClickHouse tables and cited insights, with human approval before any irreversible change. A seven-layer correctness stack (SQL guard, citation check, Wilson confidence intervals, execution-backed verification) and full Langfuse tracing keep the answers trustworthy. It placed 2nd at Click-a-thon India 2026.",
     features: [
       "Three-agent system",
-      "Feature spec to live ClickHouse tables",
+      "From spec to live ClickHouse tables",
       "Cited product insights",
       "Human approval before irreversible changes",
       "Seven-layer correctness stack",
@@ -164,7 +158,7 @@ export const PROJECTS: Project[] = [
     title: "One AI assistant across products",
     kicker: "Toddle · In progress",
     description:
-      "Building a centralised AI assistant that connects agents across product modules to carry out related tasks end to end, across Curriculum Design Assistant, Curriculum Insights, Curriculum Publishing and Student Plans.",
+      "Teachers still move between products to finish related tasks. I am building a centralised AI assistant that connects agents across Curriculum Design Assistant, Curriculum Insights, Curriculum Publishing and Student Plans, so work that spans products is carried out end to end in one place.",
     features: [
       "Agents connected across product modules",
       "Related tasks carried out end to end",
@@ -181,11 +175,11 @@ export const PROJECTS: Project[] = [
     title: "Toddle backend platform",
     kicker: "Toddle · Lead",
     description:
-      "Designed and built the backend architecture for weekly planners, unit planning, Planning Insights and more, and lead the complete backend for a team spanning 12 modules. Ran database migrations and worked deep in the database with complex scripts, including zero-downtime migrations.",
+      "Every product teachers rely on sits on a backend I architect: weekly planners, unit planning, Planning Insights and more. I lead the complete backend across 12 modules and run the database work, complex scripts and zero-downtime migrations, so products keep changing while teachers keep teaching.",
     features: [
       "Weekly planners, unit planning, Planning Insights and more",
       "Complete backend for 12 modules",
-      "Led 4 products end to end",
+      "Own 4 products end to end",
       "Zero-downtime database migrations",
     ],
     tech: [],
@@ -202,7 +196,7 @@ export const TIMELINE: Stop[] = [
   {
     when: "Apr 2020 – Oct 2020",
     year: "2020",
-    title: "Three internships",
+    title: "Where it started",
     place: "",
     bullets: [],
     subs: [
@@ -210,19 +204,19 @@ export const TIMELINE: Stop[] = [
         title: "SDE Intern",
         place: "Intellify · Delhi",
         when: "Apr – Jul 2020",
-        bullets: ["Designed and implemented APIs with the backend team.", "Managed code on Heroku and AWS."],
+        bullets: ["Designed and built APIs alongside the backend team.", "Shipped and managed code on Heroku and AWS."],
       },
       {
         title: "Backend Intern",
         place: "Green Turtle Gaming Technologies · Remote",
         when: "May – Oct 2020",
-        bullets: ["Built backend systems for a real-time multiplayer Rummy game.", "Gameplay logic, table management, matchmaking and move validation.", "Integrated the Google Translate API to make a project multi-lingual."],
+        bullets: ["Built the real-time backend of a multiplayer Rummy game: gameplay logic, tables, matchmaking and move validation.", "Made a project multi-lingual with the Google Translate API."],
       },
       {
         title: "Back End Developer (internship)",
         place: "Hashtaglearn · Bengaluru",
         when: "Aug – Oct 2020",
-        bullets: ["First backend developer at the startup.", "Set up the Django REST backend from scratch.", "Built login and signup on AWS Cognito.", "Built the classroom feature and shipped the first version of the app."],
+        bullets: ["First backend developer at the startup: built the Django REST backend from scratch.", "Built login and signup on AWS Cognito, the classroom feature and the first version of the app."],
       },
     ],
     kind: "work",
@@ -241,9 +235,9 @@ export const TIMELINE: Stop[] = [
     title: "Software Engineer",
     place: "Toddle - Your Teaching Partner · Bengaluru",
     bullets: [
-      "Owned curriculum data used across 5+ product modules, with backward compatibility and zero-downtime migrations.",
+      "Owned the curriculum data behind 5+ product modules, kept consistent, backward compatible and migrated with zero downtime.",
       "Architected platform revamps: translation infrastructure for 10+ languages, a class planner redesign and a flexible course structure system.",
-      "Automated releases with GitHub Actions and Slack deployment alerts, reducing deployment errors.",
+      "Automated releases with GitHub Actions and Slack alerts, so deployments broke less often.",
     ],
     kind: "work",
   },
@@ -252,9 +246,9 @@ export const TIMELINE: Stop[] = [
     title: "Senior Software Engineer",
     place: "Toddle - Your Teaching Partner · Bengaluru",
     bullets: [
-      "Sole engineer on Curriculum Design Assistant: multi-week curriculum flows in minutes, cutting teacher planning effort by 90% across thousands of schools.",
+      "Sole engineer on Curriculum Design Assistant: multi-week plans in minutes instead of hours, 90% less planning effort across thousands of schools.",
       "Led delivery for Curriculum Insights and Curriculum Publishing.",
-      "Set up Temporal workflow orchestration and built developer utility libraries that accelerated team adoption.",
+      "Set up Temporal workflow orchestration and built developer utilities that sped up the whole team.",
     ],
     kind: "work",
   },
@@ -263,10 +257,10 @@ export const TIMELINE: Stop[] = [
     title: "Lead Software Engineer",
     place: "Toddle - Your Teaching Partner · Bengaluru",
     bullets: [
-      "Designed and built the backend architecture for weekly planners, unit planning, Planning Insights and more.",
-      "Led 4 products end to end, and lead the complete backend for a team spanning 12 modules.",
-      "Ran database migrations and worked deep in the database with complex scripts, including zero-downtime migrations.",
-      "Building a centralised AI assistant that connects agents across product modules.",
+      "Architect the backend behind weekly planners, unit planning, Planning Insights and more.",
+      "Own 4 products end to end, from problem framing and architecture to delivery, and lead the backend for a team across 12 modules.",
+      "Run database migrations and complex scripts with zero downtime, so products change while teachers keep teaching.",
+      "Building one AI assistant that connects agents across product modules.",
     ],
     kind: "work",
   },
@@ -284,7 +278,7 @@ export type Achievement = {
 export const ACHIEVEMENTS: Achievement[] = [
   {
     label: "Click-a-thon India 2026",
-    caption: "2nd place with Clickwright",
+    caption: "2nd place: Clickwright, from spec to cited insight",
     detail: "Team of three",
     value: 2,
     suffix: "nd",
@@ -292,8 +286,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     label: "Teacher planning effort",
-    caption: "Reduced with Curriculum Design Assistant",
-    detail: "Across thousands of schools",
+    caption: "Cut by Curriculum Design Assistant",
+    detail: "Hours handed back to teachers across thousands of schools",
     value: 90,
     suffix: "%",
     logo: "agent",
@@ -301,7 +295,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     label: "Claude Code agents",
     caption: "Open-source Claude Agentic Harness",
-    detail: "One command runs the full code-review loop",
+    detail: "One command runs the full review loop, freeing engineers for design",
     value: 10,
     suffix: "",
     logo: "claude",

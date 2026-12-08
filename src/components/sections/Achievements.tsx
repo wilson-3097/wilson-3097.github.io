@@ -68,7 +68,7 @@ export default function Achievements() {
     <section id="achievements" className="sec ach" aria-labelledby="ach-h">
       <div className="wrap ahead">
         <SectionHead n="05" label="Achievements">
-          <span id="ach-h">Results <em>so far.</em></span>
+          <span id="ach-h">Hours <em>handed back.</em></span>
         </SectionHead>
         <div className="nb" role="group" aria-label="Scroll achievements">
           <button className="arr" onClick={() => step(-1)} disabled={edge.start} aria-label="Previous achievement">←</button>
