@@ -76,7 +76,7 @@ function Lanyard() {
       <div className="swing" ref={swing} style={{ marginTop: -hang }}>
         <div className="rope" aria-hidden="true" style={{ height: hang + 6 }} />
         <div className="strap" aria-hidden="true">
-          <div className="strap-txt"><span>{PROFILE.name} · {PROFILE.role} · </span><span>{PROFILE.name} · {PROFILE.role} · </span></div>
+          <div className="strap-txt"><span>{PROFILE.name}, {PROFILE.role} — </span><span>{PROFILE.name}, {PROFILE.role} — </span></div>
         </div>
         <div className="clip" aria-hidden="true" />
         <div
@@ -99,7 +99,7 @@ function Lanyard() {
             <p className="role-l">{PROFILE.role}</p>
             <dl>
               <div><dt>ID No.</dt><dd>{PROFILE.handle}</dd></div>
-              <div><dt>Dept.</dt><dd>Backend · AI</dd></div>
+              <div><dt>Dept.</dt><dd>Backend and AI</dd></div>
               <div><dt>Status</dt><dd>Active since 2021</dd></div>
             </dl>
             <div className="idfoot">
@@ -111,13 +111,13 @@ function Lanyard() {
             <div className="band">WHAT I AM</div>
             <ul>
               <li>{PROFILE.role}, {PROFILE.employer}</li>
-              <li>B.Tech CSE, IIIT Sricity · GPA 8.40</li>
+              <li>B.Tech CSE, IIIT Sricity, GPA 8.40</li>
               <li>6 years building backend and AI products</li>
               <li>Curriculum Design Assistant, Claude Agentic Harness, Clickwright</li>
               <li>2nd place, Click-a-thon India 2026</li>
             </ul>
             <p className="sig">{PROFILE.name}</p>
-            <p className="found">If found, say hello · {PROFILE.email}</p>
+            <p className="found">If found, say hello: {PROFILE.email}</p>
           </div>
         </div>
         </div>
@@ -136,7 +136,7 @@ function Lanyard() {
         .id{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;border-radius:22px}
         .face{position:absolute;inset:0;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -20px rgba(13,13,13,.28);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center}
         .back{transform:rotateY(180deg);align-items:stretch}
-        .band{background:var(--ink);color:#fff;font:500 11px/34px var(--f-mono),monospace;letter-spacing:.28em;text-align:center;width:100%}
+        .band{background:var(--ink);color:#fff;font:500 13px/34px var(--f-sans),system-ui,sans-serif;letter-spacing:0;text-align:center;width:100%}
         .ph{margin-top:20px}
         .ring{width:136px;height:164px;padding:4px;border-radius:26px;background:linear-gradient(160deg,#cfcdc8,#f2f0ec 50%,#b9b7b2);box-shadow:0 0 0 6px rgba(13,13,13,.04),0 10px 30px rgba(13,13,13,.14);overflow:hidden}
         .ring img{width:100%;height:100%;object-fit:cover;border-radius:22px;transition:transform .8s var(--ease);display:block}
@@ -226,7 +226,7 @@ export default function About() {
               {CHAPTERS.map((c) => (
                 <div key={c.n} className="chap">
                   <div className="ci" onPointerMove={tilt} onPointerLeave={untilt}>
-                    <span className="mono-k">{c.n} · {c.k}</span>
+                    <span className="mono-k">{c.k}</span>
                     {"big" in c ? (
                       <p className="bigp"><span className="mx-v"><span className="mx-n" data-to={c.big}>{c.big}</span>%</span></p>
                     ) : <h3>{c.h}</h3>}
@@ -275,7 +275,7 @@ export default function About() {
         .chap .ci{position:relative;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px var(--line),0 18px 36px -26px rgba(10,11,13,.35)}
         .chap .ci:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 26px 44px -22px rgba(10,11,13,.45)}
         .chap .ci::before{content:"";position:absolute;left:-23px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px var(--ink)}
-        .mono-k{font:500 12px var(--f-mono),monospace;color:var(--mute);letter-spacing:.04em}
+        .mono-k{font:500 13px var(--f-sans),system-ui,sans-serif;color:var(--mute)}
         .chap h3{font-family:var(--f-display),Georgia,serif;font-weight:400;font-size:clamp(22px,2vw,26px);line-height:1.1;margin:6px 0 6px}
         .chap p{font-size:15px;color:var(--ink-2);margin:0}
         .chap .bigp{margin:6px 0 4px}

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ACHIEVEMENTS } from "@/lib/data";
 import { prefersReducedMotion } from "@/lib/hooks";
 import SectionHead from "../ui/SectionHead";
-import TechLogo, { BRAND } from "../ui/TechLogo";
+import TechLogo from "../ui/TechLogo";
 
 const ease = (t: number) => 1 - Math.pow(1 - t, 4); // easeOutQuart
 
@@ -89,10 +89,10 @@ export default function Achievements() {
       >
         {ACHIEVEMENTS.map((a, i) => (
           <article key={a.label} className="ac card" data-i={i} aria-label={`${a.label}: ${a.value}${a.suffix}. ${a.caption}. ${a.detail}.`}>
-            <div className="aglow" style={{ background: BRAND[a.logo]?.glow ?? "#0d0d0d" }} aria-hidden="true" />
+            
             <div className="top">
               <span className="lt"><TechLogo name={a.logo} size={36} /></span>
-              <span className="mono ix">0{i + 1} / 0{ACHIEVEMENTS.length}</span>
+              
             </div>
             <div className="bot">
               <div className="txt">

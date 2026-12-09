@@ -126,14 +126,14 @@ export default function Navigation() {
         .brand-name{transition:opacity .4s var(--ease),transform .4s var(--ease)}
         .is-scrolled .brand-name{opacity:0;transform:translateX(-8px);pointer-events:none}
         .pill{display:none;border-radius:999px;padding:5px;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
-        .pill,.is-scrolled .pill{background:linear-gradient(135deg,rgba(190,225,215,.5),rgba(200,214,245,.42));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 10px 30px rgba(40,70,90,.07)}
+        .pill,.is-scrolled .pill{background:linear-gradient(135deg,rgba(205,214,235,.5),rgba(240,242,250,.42));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 10px 30px rgba(40,70,90,.07)}
         .pill ul{position:relative;display:flex;gap:2px}
         .pill a{position:relative;z-index:1;text-shadow:0 0 12px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7);display:block;padding:9px 16px;font-size:14px;font-weight:500;border-radius:999px;transition:color .3s var(--ease)}
-        .pill a.on{color:#fff;text-shadow:none}
+        .pill a.on{color:var(--ink);text-shadow:none}
         .pill a:not(.on):hover{background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
         .pill a.rs{display:inline-flex;align-items:center;gap:7px;margin-left:2px;background:var(--ink);color:#fff;padding:9px 16px 9px 13px}
         .pill a.rs:not(.on):hover{background:var(--accent)}
-        .ind{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:var(--ink);transition:transform .6s var(--ease),width .6s var(--ease),opacity .3s;opacity:0}
+        .ind{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:var(--accent);transition:transform .6s var(--ease),width .6s var(--ease),opacity .3s;opacity:0}
         .menu-btn{height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(110,130,185,.10));-webkit-backdrop-filter:blur(34px) saturate(2.2);backdrop-filter:blur(34px) saturate(2.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(13,13,13,.1);position:relative;z-index:70}
         .overlay{position:fixed;inset:0;z-index:65;background:var(--paper);clip-path:circle(0% at calc(100% - 50px) 36px);transition:clip-path .8s var(--ease);display:flex;align-items:center;padding:0 var(--gutter)}
         .overlay.is-open{clip-path:circle(150% at calc(100% - 50px) 36px)}

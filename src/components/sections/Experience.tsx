@@ -40,7 +40,7 @@ export default function Experience() {
                     {s.subs.map((u) => (
                       <li key={u.place}>
                         <p className="xt">{u.title}</p>
-                        <p className="xp">{u.place} · {u.when}</p>
+                        <p className="xp">{u.place}, {u.when}</p>
                         <ul className="det">{u.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
                       </li>
                     ))}

@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_SRC = os.path.join(os.path.dirname(ROOT), "video-v9-green.mp4")
+DEFAULT_SRC = os.path.join(os.path.dirname(ROOT), "video-v10-green.mp4")
 CROP = "960:720:160:0"  # 4:3 around head+shoulders of the 1280x720 source (v6 is framed tighter), 1:1 to 960x720
 OUT_W, OUT_H = 960, 720
 CV_PY = os.path.join(ROOT, "scripts/.venv-cv/bin/python")  # python3 -m venv scripts/.venv-cv && scripts/.venv-cv/bin/pip install opencv-python-headless numpy

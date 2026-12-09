@@ -272,8 +272,7 @@ export default function Hero() {
   return (
     <section id="top" ref={ref} className="hero" aria-label="Introduction" style={{ ["--ar" as string]: ratio }}>
       <div className="bg" aria-hidden="true">
-        <i className="aur a1" /><i className="aur a2" /><i className="aur a3" />
-        <i className="rays" />
+                <i className="rays" />
         <div className="far"><i className="fr a" /><i className="fr b" /><i className="fr c" /></div>
         <i className="grain" />
       </div>
@@ -284,7 +283,7 @@ export default function Hero() {
           </span>
         ))}
       </h1>
-<div className="hw" aria-hidden="true"><i className="halo" /></div>
+
       <div className="stage">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={`pst${ready ? " off" : ""}`} src="/hero/poster.webp" alt="" aria-hidden="true" width={960} height={720} fetchPriority="high" />
@@ -316,16 +315,16 @@ export default function Hero() {
       <div className="cue" aria-hidden="true"><ChevronDownIcon /></div>
       <style>{`
         .hero{position:relative;min-height:100svh;padding:84px 0 40px;display:flex;flex-direction:column;align-items:center;overflow:hidden;isolation:isolate}
-        .bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#14161b 0%,#14161b 80%,rgba(20,22,27,0) 100%)}
+        .bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#0b1730 0%,#0b1730 80%,rgba(11,23,48,0) 100%)}
         .aur{position:absolute;border-radius:50%;will-change:transform;animation:drift 18s ease-in-out infinite alternate}
         .a1{width:80vmax;height:80vmax;right:-25vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(90,130,210,.28),transparent)}
         .a2{width:60vmax;height:60vmax;left:-24vmax;bottom:-28vmax;background:radial-gradient(closest-side,rgba(70,100,160,.22),transparent);animation-duration:24s}
-        .a3{width:34vmax;height:34vmax;right:12%;top:22%;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent 70%);animation-duration:14s}
+        .a3{width:34vmax;height:34vmax;right:12%;top:22%;background:radial-gradient(closest-side,rgba(255,90,77,.2),transparent 70%);animation-duration:14s}
         @keyframes drift{to{translate:4vw 3vh;scale:1.08}}
         .rays{position:absolute;left:30%;right:-5%;top:-20%;height:130%;background:conic-gradient(from 168deg at 70% 0,transparent 0 6deg,rgba(255,255,255,.16) 16deg,rgba(255,255,255,.26) 24deg,rgba(255,255,255,.16) 32deg,transparent 44deg);filter:blur(22px);opacity:.9;animation:rays 9s ease-in-out infinite alternate}
         @keyframes rays{to{opacity:.6}}
         .far{position:absolute;inset:0;will-change:transform}
-        .fr{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.09)}
+        .fr{position:absolute;border-radius:50%;border:1.5px solid rgba(255,130,119,.22)}
         .fr.a{width:70vmin;height:70vmin;right:12%;top:10%}
         .fr.b{width:104vmin;height:104vmin;right:2%;top:-6%;border-style:dashed;border-color:rgba(255,255,255,.07)}
         .fr.c{width:20vmin;height:20vmin;left:44%;bottom:8%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(120,140,180,.12));border:0}
@@ -338,7 +337,7 @@ export default function Hero() {
         @media (prefers-reduced-motion:reduce){.ch{opacity:1}}
         .stage{position:relative;z-index:3;order:2;width:min(100%,560px);aspect-ratio:var(--ar);margin-top:-3vw}
         .hw{display:none}
-        .halo{position:absolute;left:18%;right:18%;top:2%;bottom:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(120,160,255,.1) 60%,transparent)}
+        .halo{position:absolute;left:18%;right:18%;top:2%;bottom:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,90,77,.16) 60%,transparent)}
         .pst,.cut{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent);animation:floaty 8s ease-in-out infinite}
         .pst.off{opacity:0}
         @keyframes floaty{50%{translate:0 -6px}}
@@ -352,12 +351,12 @@ export default function Hero() {
         @keyframes ping{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.7);opacity:0}}
         .hcs{order:3;z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px var(--gutter) 0;margin-top:-6px}
         .hc{opacity:0}
-        .hci{display:grid;gap:1px;padding:8px 14px;border-radius:14px;background:rgba(20,22,27,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 28px -16px rgba(0,0,0,.6);transition:scale .4s var(--ease),box-shadow .4s var(--ease)}
+        .hci{display:grid;gap:1px;padding:8px 14px;border-radius:14px;background:rgba(11,23,48,.6);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 28px -16px rgba(0,0,0,.6);transition:scale .4s var(--ease),box-shadow .4s var(--ease)}
         .hc:hover .hci{scale:1.07;box-shadow:0 22px 40px -18px rgba(14,24,56,.5)}
         .cv{display:block;overflow:hidden}
         .hc .ck{font:500 12px/1.2 var(--f-sans),system-ui,sans-serif;color:#aab3c5}
         .hc b{display:block;font-weight:600;font-size:14px;color:#fff}
-        .hc.hl b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+        
         @media (max-width:899px) and (max-height:520px){.role{font-size:clamp(44px,26vh,100px)}.stage{width:min(60%,340px)}}
         @media (max-width:899px){
           .aur,.rays,.pst,.cut{animation:none}

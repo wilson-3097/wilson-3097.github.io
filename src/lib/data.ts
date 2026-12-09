@@ -90,7 +90,7 @@ export const PROJECTS: Project[] = [
     short: "Curriculum",
     index: "01",
     title: "Curriculum Design Assistant",
-    kicker: "Toddle · AI unit planning tool",
+    kicker: "Toddle, AI unit planning tool",
     description:
       "Planning a unit used to take a teacher hours. I designed and built, as the sole engineer, an AI unit planning tool that generates multi-week curriculum flows in minutes, cutting planning effort by 90% across thousands of schools. The hours saved go back into teaching and creativity.",
     features: [
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     short: "Harness",
     index: "02",
     title: "Claude Agentic Harness",
-    kicker: "Open source · Engineering time",
+    kicker: "Open source, Engineering time",
     description:
       "Code review eats engineering hours. I built a system of 10 Claude Code agents that runs a full review loop from one command, routes each task to the right agent and model, and spends tokens in proportion to risk, so engineers spend their time on design. It keeps per-repo lessons, harvests eval sets automatically and scores itself on recall and precision, with tests covering the installer, budget governor and scorer.",
     features: [
@@ -134,7 +134,7 @@ export const PROJECTS: Project[] = [
     short: "Clickwright",
     index: "03",
     title: "Clickwright",
-    kicker: "Agentic analytics · 2nd place, Click-a-thon India 2026",
+    kicker: "Agentic analytics, 2nd place, Click-a-thon India 2026",
     description:
       "Agentic analytics from product specs. Going from a feature idea to trustworthy insight usually means hand-building tables and queries. With a team of three I built the backend of Clickwright, a three-agent system that turns a product spec into live ClickHouse tables and cited insights, with human approval before any irreversible change. A seven-layer correctness stack (SQL guard, citation check, Wilson confidence intervals, execution-backed verification) and full Langfuse tracing keep the answers trustworthy. It placed 2nd at Click-a-thon India 2026.",
     features: [
@@ -156,7 +156,7 @@ export const PROJECTS: Project[] = [
     short: "Assistant",
     index: "04",
     title: "One AI assistant across products",
-    kicker: "Toddle · In progress",
+    kicker: "Toddle, In progress",
     description:
       "Teachers still move between products to finish related tasks. I am building a centralised AI assistant that connects agents across Curriculum Design Assistant, Curriculum Insights, Curriculum Publishing and Student Plans, so work that spans products is carried out end to end in one place.",
     features: [
@@ -173,7 +173,7 @@ export const PROJECTS: Project[] = [
     short: "Backend",
     index: "05",
     title: "Toddle backend platform",
-    kicker: "Toddle · Lead",
+    kicker: "Toddle, Lead",
     description:
       "Every product teachers rely on sits on a backend I architect: weekly planners, unit planning, Planning Insights and more. I lead the complete backend across 12 modules and run the database work, complex scripts and zero-downtime migrations, so products keep changing while teachers keep teaching.",
     features: [
@@ -202,19 +202,19 @@ export const TIMELINE: Stop[] = [
     subs: [
       {
         title: "SDE Intern",
-        place: "Intellify · Delhi",
+        place: "Intellify, Delhi",
         when: "Apr – Jul 2020",
         bullets: ["Designed and built APIs alongside the backend team.", "Shipped and managed code on Heroku and AWS."],
       },
       {
         title: "Backend Intern",
-        place: "Green Turtle Gaming Technologies · Remote",
+        place: "Green Turtle Gaming Technologies, Remote",
         when: "May – Oct 2020",
         bullets: ["Built the real-time backend of a multiplayer Rummy game: gameplay logic, tables, matchmaking and move validation.", "Made a project multi-lingual with the Google Translate API."],
       },
       {
         title: "Back End Developer (internship)",
-        place: "Hashtaglearn · Bengaluru",
+        place: "Hashtaglearn, Bengaluru",
         when: "Aug – Oct 2020",
         bullets: ["First backend developer at the startup: built the Django REST backend from scratch.", "Built login and signup on AWS Cognito, the classroom feature and the first version of the app."],
       },
@@ -225,7 +225,7 @@ export const TIMELINE: Stop[] = [
     when: "Jan 2021 – Jun 2021",
     year: "2021",
     title: "SDE Intern",
-    place: "Toddle - Your Teaching Partner · Bengaluru",
+    place: "Toddle - Your Teaching Partner, Bengaluru",
     bullets: ["Built the MYP projects backend: APIs and the scheduling engine.", "Managed Sentry issues for the team.", "Ran data porting and smaller-scale migrations."],
     kind: "work",
   },
@@ -233,7 +233,7 @@ export const TIMELINE: Stop[] = [
     when: "Jul 2021 – Jun 2024",
     year: "2021–24",
     title: "Software Engineer",
-    place: "Toddle - Your Teaching Partner · Bengaluru",
+    place: "Toddle - Your Teaching Partner, Bengaluru",
     bullets: [
       "Owned the curriculum data behind 5+ product modules, kept consistent, backward compatible and migrated with zero downtime.",
       "Architected platform revamps: translation infrastructure for 10+ languages, a class planner redesign and a flexible course structure system.",
@@ -244,7 +244,7 @@ export const TIMELINE: Stop[] = [
   {
     when: "Jul 2024 – Jun 2026",
     title: "Senior Software Engineer",
-    place: "Toddle - Your Teaching Partner · Bengaluru",
+    place: "Toddle - Your Teaching Partner, Bengaluru",
     bullets: [
       "Sole engineer on Curriculum Design Assistant: multi-week plans in minutes instead of hours, 90% less planning effort across thousands of schools.",
       "Led delivery for Curriculum Insights and Curriculum Publishing.",
@@ -255,7 +255,7 @@ export const TIMELINE: Stop[] = [
   {
     when: "Jul 2026 – Present",
     title: "Lead Software Engineer",
-    place: "Toddle - Your Teaching Partner · Bengaluru",
+    place: "Toddle - Your Teaching Partner, Bengaluru",
     bullets: [
       "Architect the backend behind weekly planners, unit planning, Planning Insights and more.",
       "Own 4 products end to end, from problem framing and architecture to delivery, and lead the backend for a team across 12 modules.",

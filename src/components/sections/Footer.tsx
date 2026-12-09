@@ -112,7 +112,7 @@ export default function Footer() {
             <span className="sr-only" role="status" aria-live="polite">{copied ? "Email address copied" : ""}</span>
           </div>
           <p className="f-loc">
-            <i className="f-dotl" aria-hidden="true" />
+            
             Based in Bengaluru
             <time className="f-clk" suppressHydrationWarning>{time ? `${time} IST` : "--:--:-- IST"}</time>
           </p>
