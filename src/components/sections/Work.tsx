@@ -106,7 +106,7 @@ export default function Work() {
             return (
               <article key={p.id} role="listitem" style={{ ["--pc" as string]: p.accent }} className={`panel${on ? " on" : ""}`} onMouseEnter={() => window.matchMedia("(hover:hover)").matches && setOpen(i)}>
                 <button className="whead" aria-expanded={on} aria-controls={`pn-${p.id}`} onClick={() => setOpen(i)} onFocus={() => setOpen(i)} tabIndex={on ? -1 : 0}>
-                  <span className="hn mono">{p.index}</span>
+                  <span className="hn" aria-hidden="true" />
                   <span className="ht">{p.title}</span>
                   <span className="plus" aria-hidden="true">+</span>
                 </button>
