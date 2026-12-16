@@ -38,15 +38,15 @@ export function create(ctx: Ctx): Section {
 
   // ---------- camera keyframes: ride the stream (scroll), look around (cursor), close shots (click) ----------
   const KP = [0, 0.5, 0.85, 1]; // straight in: wide shot, a drift toward the monitor, square to the screen, through it (the old path detoured past the tower)
-  const KPOS = [[-1.08, 0.27, 1.48], [-0.72, 0.3, 1.05], [-0.3, 0.3, 0.55], [0, 0, 0]];
+  const KPOS = [[-1.238, 0.27, 1.701], [-0.72, 0.3, 1.05], [-0.3, 0.3, 0.55], [0, 0, 0]];
   const KTGT = [[0.05, 0.27, -0.1], [-0.16, 0.29, -0.15], [-0.3, 0.3, -0.2], [SCREEN_C.x, SCREEN_C.y, SCREEN_C.z]];
   const KFOC = KP.map(() => [SCREEN_C.x, SCREEN_C.y, SCREEN_C.z]); // focus stays on the screen the whole way in
   const SHOTS: Record<string, { pos: any; tgt: any; foc: any }> = {
     tower: { pos: new V3(0.33, 0.15, 0.5), tgt: new V3(0.66, 0.26, -0.12), foc: new V3(0.66, 0.26, -0.12) },
-    keys: { pos: new V3(-0.3, 0.7, 0.62), tgt: new V3(-0.3, 0.0, 0.06), foc: new V3(-0.3, 0.0, 0.08) },
+    keys: { pos: new V3(-0.25, 0.7, 0.62), tgt: new V3(-0.25, 0.0, 0.06), foc: new V3(-0.25, 0.0, 0.08) },
     mug: { pos: new V3(0.12, 0.13, 0.62), tgt: new V3(0.4, 0.06, 0.2), foc: new V3(0.4, 0.06, 0.2) },
     display: { pos: new V3(0.12, 0.12, 0.27), tgt: new V3(0.25, 0.1, 0.0), foc: new V3(0.25, 0.105, 0.0) },
-    phones: { pos: new V3(-0.84, 0.2, 0.0), tgt: new V3(-0.76, 0.17, -0.43), foc: new V3(-0.8, 0.14, -0.39) },
+    phones: { pos: new V3(-0.89, 0.2, 0.02), tgt: new V3(-0.79, 0.17, -0.41), foc: new V3(-0.83, 0.14, -0.37) },
     pc: { pos: new V3(-0.18, 0.33, 0.5), tgt: new V3(-0.3, 0.3, -0.21), foc: new V3(-0.3, 0.3, -0.21) }, // sized to the window in buildCurves
     top: { pos: new V3(0, 2.7, 0.16), tgt: new V3(0, 0, 0), foc: new V3(0, 0, 0) }, // sized to the window in buildCurves
   };
@@ -66,6 +66,7 @@ export function create(ctx: Ctx): Section {
   const cp = { x: -100, y: -100, tx: -100, ty: -100, lx: -100, ly: -100, seen: false, label: "", big: false };
   const topEl = overlay.querySelector(".hero-topv") as HTMLElement, topV = new V3(); let topTf = "";
   const kFoc = KFOC.map((p) => new V3(p[0], p[1], p[2]));
+  const KPOS_P = [-1.08, 0.27, 1.48]; // the wide pose before the landscape pull-back
   let posCurve: any, tgtCurve: any, curveKey = "", portrait = false, fov = 33;
   function buildCurves(): void {
     const w = innerWidth, h = innerHeight, aspect = w / h;
@@ -73,14 +74,15 @@ export function create(ctx: Ctx): Section {
     const tanH = Math.tan((fov * Math.PI) / 360);
     const dist = Math.min(MON.h / 2 / tanH, MON.w / 2 / (tanH * aspect)) * 0.86;
     const k = portrait ? 1.5 : 1;
-    const pos = KPOS.map((p, i) => {
+    const pos = KPOS.map((p0, i) => {
+      const p = portrait && i === 0 ? KPOS_P : p0; // portrait keeps the pre-r14 close wide shot (monitor and tower large; headphones and plant may fall outside)
       if (i === KPOS.length - 1) return new V3(SCREEN_C.x, SCREEN_C.y, SCREEN_C.z + dist);
       const t = KTGT[i], v = new V3(p[0] - t[0], p[1] - t[1], p[2] - t[2]).multiplyScalar(i === KPOS.length - 2 ? 1 + (k - 1) * 0.6 : k);
       return v.add(new V3(t[0], t[1], t[2]));
     });
     { const D = Math.max(1.32 / (tanH * aspect), 0.54 / tanH) * 1.03; SHOTS.top.pos.set(0, D, 0.16); }
     { const D = Math.max(0.29 / tanH, 0.27 / (tanH * aspect)); SHOTS.tower.pos.set(0.66 - 0.5 * D, 0.26 - 0.05 * D, -0.12 + 0.85 * D); } // the whole case in frame with a little margin
-    { const D = Math.max(0.35 / (tanH * aspect), 0.21 / tanH); SHOTS.pc.pos.set(SCREEN_C.x + 0.14 * D, SCREEN_C.y + 0.06 * D, SCREEN_C.z + D); } // the panel fills the frame, a slight angle off straight-on
+    { const D = Math.max(0.44 / (tanH * aspect), 0.21 / tanH); SHOTS.pc.pos.set(SCREEN_C.x + 0.14 * D, SCREEN_C.y + 0.06 * D, SCREEN_C.z + D); } // the panel fills the frame, a slight angle off straight-on
     posCurve = new THREE.CatmullRomCurve3(pos, false, "centripetal");
     tgtCurve = new THREE.CatmullRomCurve3(KTGT.map((p) => new V3(p[0], p[1], p[2])), false, "centripetal");
   }
