@@ -31,10 +31,10 @@ export function create(ctx) {
             scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     });
     // ---------- camera keyframes: ride the stream (scroll), look around (cursor), close shots (click) ----------
-    const KP = [0, 0.35, 0.5, 0.6, 0.85, 1];
-    const KPOS = [[-1.08, 0.27, 1.48], [0.33, 0.16, 0.5], [0.3, 0.5, 1.15], [0.0, 0.62, 0.55], [-0.3, 0.3, 0.55], [0, 0, 0]];
-    const KTGT = [[0.05, 0.27, -0.1], [0.69, 0.33, -0.1], [0.14, 0.42, -0.1], [-0.05, 0.34, 0.0], [-0.3, 0.3, -0.2], [SCREEN_C.x, SCREEN_C.y, SCREEN_C.z]];
-    const KFOC = [[SCREEN_C.x, SCREEN_C.y, SCREEN_C.z], [0.73, 0.34, -0.09], [0.14, 0.44, -0.1], [-0.05, 0.44, 0.03], [SCREEN_C.x, SCREEN_C.y, SCREEN_C.z], [SCREEN_C.x, SCREEN_C.y, SCREEN_C.z]];
+    const KP = [0, 0.5, 0.85, 1]; // straight in: wide shot, a drift toward the monitor, square to the screen, through it (the old path detoured past the tower)
+    const KPOS = [[-1.08, 0.27, 1.48], [-0.72, 0.3, 1.05], [-0.3, 0.3, 0.55], [0, 0, 0]];
+    const KTGT = [[0.05, 0.27, -0.1], [-0.16, 0.29, -0.15], [-0.3, 0.3, -0.2], [SCREEN_C.x, SCREEN_C.y, SCREEN_C.z]];
+    const KFOC = KP.map(() => [SCREEN_C.x, SCREEN_C.y, SCREEN_C.z]); // focus stays on the screen the whole way in
     const SHOTS = {
         tower: { pos: new V3(0.33, 0.15, 0.5), tgt: new V3(0.66, 0.26, -0.12), foc: new V3(0.66, 0.26, -0.12) },
         keys: { pos: new V3(-0.3, 0.7, 0.62), tgt: new V3(-0.3, 0.0, 0.06), foc: new V3(-0.3, 0.0, 0.08) },
@@ -78,9 +78,9 @@ export function create(ctx) {
         const dist = Math.min(MON.h / 2 / tanH, MON.w / 2 / (tanH * aspect)) * 0.86;
         const k = portrait ? 1.5 : 1;
         const pos = KPOS.map((p, i) => {
-            if (i === 5)
+            if (i === KPOS.length - 1)
                 return new V3(SCREEN_C.x, SCREEN_C.y, SCREEN_C.z + dist);
-            const t = KTGT[i], v = new V3(p[0] - t[0], p[1] - t[1], p[2] - t[2]).multiplyScalar(i === 4 ? 1 + (k - 1) * 0.6 : i === 1 ? 1 : k);
+            const t = KTGT[i], v = new V3(p[0] - t[0], p[1] - t[1], p[2] - t[2]).multiplyScalar(i === KPOS.length - 2 ? 1 + (k - 1) * 0.6 : k);
             return v.add(new V3(t[0], t[1], t[2]));
         });
         {
@@ -254,7 +254,7 @@ export function create(ctx) {
         axis.crossVectors(UP, off).normalize();
         off.applyAxisAngle(axis, pitch);
         outPos.copy(tgt).add(off);
-        const macro = Math.max(Math.exp(-Math.pow((p - 0.35) / 0.1, 2)), shotShown === "tower" ? 0.3 * sb : 0), topK = shotShown === "top" ? sb : 0;
+        const macro = shotShown === "tower" ? 0.3 * sb : 0, topK = shotShown === "top" ? sb : 0;
         const w0 = Math.max(0, 1 - p / 0.1) * (1 - sb);
         sbOut = sb;
         outFoc = Math.max(0.15, outPos.distanceTo(focusPt));

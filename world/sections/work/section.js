@@ -1,7 +1,7 @@
 // work, "The Builds" (v5): inside the PC everything is software. The camera flies a straight corridor through a dark data stream;
 // each build is a crisp HTML window running a small demo, placed from a 3D anchor (win.ts) so windows really approach, arrive at scale 1 and pass by.
 // Scroll p drives the camera only. Each demo plays on its own clock when its stop arrives. Text comes only from shared/content.ts and ../../copy.ts.
-import { sentenceFor } from "../../copy.js";
+import { factsFor, sentenceFor } from "../../copy.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { OPTIONS, PANELS, PROJECTS } from "../../../shared/content.js";
 import { clamp01, createSlab, h, mergeSlabs, placeWin, smooth, unplaceWin } from "../../win.js";
@@ -101,7 +101,7 @@ export function create(ctx) {
         intro,
         block(cw.kicker, cw.title, sentenceFor(cw.id, cw.sentence), [String(sys2.extra?.chip ?? ""), ...cw.chips], cw.link),
         block(hr.kicker, hr.title, sentenceFor(hr.id, hr.sentence), hr.chips, hr.link),
-        block(kk.kicker, kk.title, sentenceFor(kk.id, kk.sentence), kk.chips),
+        block(kk.kicker, kk.title, sentenceFor(kk.id, kk.sentence), [...factsFor(kk.id), ...kk.chips]),
         block(as.kicker, as.title, as.description.split(". ")[1], [...as.features]),
         block(td.kicker, td.title, OPTIONS[1].places.find((p) => p.id === "system").text ?? "", [...td.features].slice(1)),
     ];

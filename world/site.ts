@@ -5,7 +5,7 @@ import type { SectionDef } from "./types.js";
 import { initButtons } from "./ui.js";
 import { mountNav } from "./nav.js";
 
-const ORDER = ["hero", "about", "story", "work", "path", "skills", "proof", "contact"];
+const ORDER = ["hero", "about", "work", "path", "skills", "proof", "contact"]; // "story" and "system" are unmounted (their folders stay)
 
 function showPlain(): void { document.documentElement.classList.remove("js"); document.documentElement.classList.add("plain"); }
 const hasWebGL = (): boolean => "WebGL2RenderingContext" in window; // no throwaway context (474 ms fully cold); a real getContext failure in mount() lands in the catch below
@@ -89,7 +89,7 @@ async function main(): Promise<void> {
     await world.ready; prog(poster ? 0.85 : 1); mk("ready");
     // behind the poster nothing is seen: the rest of the warm-up (other sections, the under-desk movement, the benchmark) runs now in big slices instead of as stalls on the live hero.
     // Capped (6 s; a cold shader cache needs most of that, the still has live text meanwhile); whatever is left then finishes in the background as before.
-    if (poster) { await Promise.race([world.settled, new Promise((r) => setTimeout(r, 6000))]); prog(1); mk("settled"); }
+    if (poster) { await Promise.race([world.settled, new Promise((r) => setTimeout(r, qs.has("cap") ? Number(qs.get("cap")) : 500 /* reveal soon after the hero is ready; the other sections finish warming in small slices behind the live hero */))]); prog(1); mk("settled"); }
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); // two painted frames, then the reveal
     mk("painted"); mk("live"); delete document.body.dataset.boot;
     if (poster) { await poster.live(); mk("faded"); } else { boot!.classList.add("gone"); setTimeout(() => boot!.remove(), 700); }
